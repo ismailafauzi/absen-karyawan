@@ -205,6 +205,46 @@
     </div>
   </div>
 
+  <!-- Modal Kamera Selfie Wajib Absen -->
+  <div id="camera-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09241e]/75 backdrop-blur-xs p-4">
+    <div class="al-card rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#ebd596] pb-3">
+        <div>
+          <h3 id="camera-modal-title" class="text-base font-bold text-[#0f3d34]">Foto Bukti Absensi</h3>
+          <p class="text-xs text-[#8a6815]">Ambil foto selfie langsung dari kamera perangkat Anda</p>
+        </div>
+        <button type="button" onclick="closeCameraModal()" class="text-[#8a6815] hover:text-rose-700 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden bg-[#0b2e27] border-2 border-[#d4af37] aspect-4/3 flex items-center justify-center">
+        <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+        <img id="camera-preview" alt="Hasil Foto Selfie" class="hidden w-full h-full object-cover" />
+        <canvas id="camera-canvas" class="hidden"></canvas>
+      </div>
+
+      <div id="camera-controls-live" class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCameraModal()" class="px-4 py-2 rounded-xl bg-[#f7efd8] hover:bg-[#efe1b8] border border-[#d8b44c] text-[#0f3d34] text-sm font-semibold transition">Batal</button>
+        <button type="button" onclick="captureSelfie()" class="btn-gold px-5 py-2 rounded-xl text-sm font-bold transition">Ambil Foto</button>
+      </div>
+
+      <div id="camera-controls-confirm" class="hidden items-center justify-end gap-2">
+        <button type="button" onclick="retakeSelfie()" class="px-4 py-2 rounded-xl bg-[#f7efd8] hover:bg-[#efe1b8] border border-[#d8b44c] text-[#0f3d34] text-sm font-semibold transition">Ulangi</button>
+        <button type="button" id="btn-submit-photo" onclick="submitCapturedAttendance()" class="btn-emerald px-5 py-2 rounded-xl text-sm font-bold transition">Kirim Absensi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau Foto Ukuran Penuh -->
+  <div id="photo-viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09241e]/80 backdrop-blur-xs p-4" onclick="closePhotoViewer()">
+    <div class="al-card rounded-2xl max-w-lg w-full p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#ebd596] pb-2">
+        <h3 id="photo-viewer-title" class="text-sm font-bold text-[#0f3d34]">Foto Bukti Absensi</h3>
+        <button type="button" onclick="closePhotoViewer()" class="text-[#8a6815] hover:text-rose-700 font-bold text-base px-2">✕</button>
+      </div>
+      <img id="photo-viewer-img" src="" alt="Foto Absensi" class="w-full rounded-xl border border-[#d4af37] object-contain max-h-[70vh] bg-[#0b2e27]" />
+    </div>
+  </div>
+
   <!-- Top Header -->
   <header class="al-header sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
@@ -326,12 +366,6 @@
                 </button>
               </div>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-[#ebd596] flex items-center justify-between text-xs text-[#7c5e14]">
-              <label class="flex items-center gap-2 cursor-pointer select-none font-medium">
-                <input type="checkbox" id="simulasi-lokasi" onchange="toggleSimulation()" class="rounded border-[#c59b27] text-[#0f3d34] focus:ring-[#c59b27]" />
-                <span>Mode Simulasi Di Area Ponpes</span>
-              </label>
-            </div>
           </div>
         </div>
       </div>
@@ -381,13 +415,14 @@
                   <th class="py-2.5 px-3 rounded-tl-lg">Tanggal</th>
                   <th class="py-2.5 px-3">Masuk</th>
                   <th class="py-2.5 px-3">Pulang</th>
+                  <th class="py-2.5 px-3">Foto</th>
                   <th class="py-2.5 px-3">Status</th>
                   <th class="py-2.5 px-3 rounded-tr-lg">Pekerjaan</th>
                 </tr>
               </thead>
               <tbody id="employee-history-body" class="divide-y divide-[#f1e2b8]">
                 <tr>
-                  <td colspan="5" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td>
+                  <td colspan="6" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td>
                 </tr>
               </tbody>
             </table>
@@ -536,6 +571,7 @@
                 <th class="py-2.5 px-3">Tanggal</th>
                 <th class="py-2.5 px-3">Masuk</th>
                 <th class="py-2.5 px-3">Pulang</th>
+                <th class="py-2.5 px-3">Foto</th>
                 <th class="py-2.5 px-3">Status</th>
                 <th class="py-2.5 px-3">Jarak</th>
                 <th class="py-2.5 px-3 rounded-tr-lg">Pekerjaan &amp; Catatan</th>
@@ -543,7 +579,7 @@
             </thead>
             <tbody id="admin-recap-body" class="divide-y divide-[#f1e2b8]">
               <tr>
-                <td colspan="8" class="py-8 text-center text-[#8a6815] text-xs">Memuat data rekap...</td>
+                <td colspan="9" class="py-8 text-center text-[#8a6815] text-xs">Memuat data rekap...</td>
               </tr>
             </tbody>
           </table>
@@ -594,7 +630,9 @@
     let isAdminUnlocked = false;
 
     let currentGPS = { lat: null, lng: null, distance: null, error: null };
-    let isSimulated = false;
+    let cameraStream = null;
+    let pendingAttendanceAction = null; // 'masuk' | 'pulang'
+    let capturedPhotoBase64 = null;
 
     function getFriendlyError(fallbackMsg) {
       return fallbackMsg || 'Terjadi gangguan jaringan. Silakan coba beberapa saat lagi.';
@@ -763,29 +801,15 @@
       );
     }
 
-    function toggleSimulation() {
-      isSimulated = document.getElementById('simulasi-lokasi').checked;
-      renderGPSStatus();
-    }
-
     function renderGPSStatus() {
       const statusText = document.getElementById('gps-status-text');
       const distText = document.getElementById('gps-distance-text');
       const dot = document.getElementById('gps-dot');
 
-      if (isSimulated) {
-        statusText.textContent = 'Di Dalam Area Ponpes (Simulasi)';
-        statusText.className = 'text-sm font-bold text-[#0f3d34] truncate';
-        distText.textContent = `Jarak: 0 m (Radius maks: ${settings.radius_meters} m)`;
-        dot.className = 'w-3 h-3 rounded-full bg-[#166534] shrink-0';
-        updateAttendanceButtons();
-        return;
-      }
-
       if (currentGPS.error || currentGPS.distance === null) {
         statusText.textContent = 'Lokasi Belum Terdeteksi';
         statusText.className = 'text-sm font-bold text-rose-700 truncate';
-        distText.textContent = currentGPS.error || 'Aktifkan GPS atau Mode Simulasi';
+        distText.textContent = currentGPS.error || 'Aktifkan GPS perangkat Anda';
         dot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
         updateAttendanceButtons();
         return;
@@ -850,7 +874,7 @@
       renderTodayTasks();
       updateAttendanceButtons();
       document.getElementById('employee-history-body').innerHTML =
-        '<tr><td colspan="5" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td></tr>';
+        '<tr><td colspan="6" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td></tr>';
     }
 
     // ==================== ABSENSI & PEKERJAAN HARIAN ====================
@@ -902,7 +926,7 @@
         return;
       }
 
-      const inArea = isSimulated || (currentGPS.distance !== null && currentGPS.distance <= settings.radius_meters);
+      const inArea = currentGPS.distance !== null && currentGPS.distance <= settings.radius_meters;
       const isWorkDay = (settings.work_days || []).includes(getJakartaIsoDay());
 
       btnMasuk.disabled = !(isWorkDay && inArea && !todayLog);
@@ -928,26 +952,185 @@
       if (nowTime < settings.check_in_start) {
         return showToast(`Absen masuk baru dibuka pukul ${settings.check_in_start.slice(0, 5)} WIB.`, 'error');
       }
+      await openCameraModal('masuk');
+    }
 
-      const status = nowTime <= settings.check_in_deadline ? 'tepat_waktu' : 'terlambat';
-      const payload = {
-        employee_id: loggedInEmployee.id,
-        attendance_date: getJakartaDateStr(),
-        check_in_at: new Date().toISOString(),
-        check_in_lat: isSimulated ? settings.latitude : currentGPS.lat,
-        check_in_lng: isSimulated ? settings.longitude : currentGPS.lng,
-        check_in_distance_m: isSimulated ? 0 : currentGPS.distance,
-        check_in_status: status,
-      };
+    async function handleAbsenPulang() {
+      if (!sbClient || !loggedInEmployee || !todayLog) return;
+      const nowTime = getJakartaTimeStr();
+      if (nowTime < settings.check_out_start || nowTime > settings.check_out_end) {
+        return showToast(`Absen pulang hanya tersedia pukul ${settings.check_out_start.slice(0,5)} - ${settings.check_out_end.slice(0,5)} WIB.`, 'error');
+      }
+
+      const summary = document.getElementById('work-summary-input').value.trim();
+      if (!summary && todayTasks.length === 0) {
+        return showToast('Isi ringkasan pekerjaan atau item tugas hari ini sebelum absen pulang.', 'error');
+      }
+      await openCameraModal('pulang');
+    }
+
+    // ==================== KAMERA SELFIE LIVE ====================
+    async function openCameraModal(action) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showToast('Perangkat atau browser tidak mendukung kamera langsung.', 'error');
+      }
+      pendingAttendanceAction = action;
+      capturedPhotoBase64 = null;
+
+      document.getElementById('camera-modal-title').textContent =
+        action === 'masuk' ? 'Foto Selfie Absen Masuk' : 'Foto Selfie Absen Pulang';
+      document.getElementById('camera-video').classList.remove('hidden');
+      document.getElementById('camera-preview').classList.add('hidden');
+      document.getElementById('camera-controls-live').classList.remove('hidden');
+      document.getElementById('camera-controls-live').classList.add('flex');
+      document.getElementById('camera-controls-confirm').classList.add('hidden');
+      document.getElementById('camera-controls-confirm').classList.remove('flex');
+
+      const modal = document.getElementById('camera-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
 
       try {
-        const { error } = await sbClient.from('attendance_logs').insert([payload]);
-        if (error) throw error;
-        showToast(`Absen masuk tercatat (${status === 'tepat_waktu' ? 'Tepat Waktu' : 'Terlambat'}).`, 'success');
-        await fetchEmployeeLogs();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+        document.getElementById('camera-video').srcObject = cameraStream;
       } catch (err) {
-        showToast(getFriendlyError('Gagal mencatat absen masuk. Silakan coba lagi.'), 'error');
+        closeCameraModal();
+        showToast('Izin kamera ditolak atau kamera tidak tersedia.', 'error');
       }
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('camera-video');
+      if (video) video.srcObject = null;
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      pendingAttendanceAction = null;
+      capturedPhotoBase64 = null;
+      document.getElementById('camera-modal').classList.add('hidden');
+      document.getElementById('camera-modal').classList.remove('flex');
+    }
+
+    function captureSelfie() {
+      const video = document.getElementById('camera-video');
+      const canvas = document.getElementById('camera-canvas');
+      const preview = document.getElementById('camera-preview');
+      if (!video.videoWidth) return showToast('Kamera belum siap, tunggu sebentar.', 'info');
+
+      const maxWidth = 480;
+      const scale = Math.min(1, maxWidth / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+
+      const ctx = canvas.getContext('2d');
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      capturedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+      preview.src = capturedPhotoBase64;
+      video.classList.add('hidden');
+      preview.classList.remove('hidden');
+
+      document.getElementById('camera-controls-live').classList.add('hidden');
+      document.getElementById('camera-controls-live').classList.remove('flex');
+      document.getElementById('camera-controls-confirm').classList.remove('hidden');
+      document.getElementById('camera-controls-confirm').classList.add('flex');
+    }
+
+    function retakeSelfie() {
+      capturedPhotoBase64 = null;
+      document.getElementById('camera-video').classList.remove('hidden');
+      document.getElementById('camera-preview').classList.add('hidden');
+      document.getElementById('camera-controls-live').classList.remove('hidden');
+      document.getElementById('camera-controls-live').classList.add('flex');
+      document.getElementById('camera-controls-confirm').classList.add('hidden');
+      document.getElementById('camera-controls-confirm').classList.remove('flex');
+    }
+
+    async function submitCapturedAttendance() {
+      if (!capturedPhotoBase64 || !pendingAttendanceAction) return;
+      const btn = document.getElementById('btn-submit-photo');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      try {
+        if (pendingAttendanceAction === 'masuk') {
+          const nowTime = getJakartaTimeStr();
+          const status = nowTime <= settings.check_in_deadline ? 'tepat_waktu' : 'terlambat';
+          const payload = {
+            employee_id: loggedInEmployee.id,
+            attendance_date: getJakartaDateStr(),
+            check_in_at: new Date().toISOString(),
+            check_in_lat: currentGPS.lat,
+            check_in_lng: currentGPS.lng,
+            check_in_distance_m: currentGPS.distance,
+            check_in_status: status,
+            check_in_photo: capturedPhotoBase64,
+          };
+          const { error } = await sbClient.from('attendance_logs').insert([payload]);
+          if (error) throw error;
+          closeCameraModal();
+          showToast(`Absen masuk tercatat (${status === 'tepat_waktu' ? 'Tepat Waktu' : 'Terlambat'}).`, 'success');
+          await fetchEmployeeLogs();
+        } else if (pendingAttendanceAction === 'pulang') {
+          const summary = document.getElementById('work-summary-input').value.trim();
+          const payload = {
+            check_out_at: new Date().toISOString(),
+            check_out_lat: currentGPS.lat,
+            check_out_lng: currentGPS.lng,
+            check_out_distance_m: currentGPS.distance,
+            check_out_photo: capturedPhotoBase64,
+            tasks_completed: todayTasks,
+            work_summary: summary,
+            notes: document.getElementById('work-notes-input').value.trim(),
+          };
+          const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
+          if (error) throw error;
+          closeCameraModal();
+          showToast('Absen pulang & laporan pekerjaan tersimpan.', 'success');
+          await fetchEmployeeLogs();
+        }
+      } catch (err) {
+        showToast(getFriendlyError('Gagal mengirim absensi. Pastikan koneksi stabil.'), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Absensi';
+      }
+    }
+
+    function openPhotoViewer(src, title) {
+      if (!src) return;
+      document.getElementById('photo-viewer-title').textContent = title || 'Foto Bukti Absensi';
+      document.getElementById('photo-viewer-img').src = src;
+      document.getElementById('photo-viewer-modal').classList.remove('hidden');
+      document.getElementById('photo-viewer-modal').classList.add('flex');
+    }
+
+    function closePhotoViewer() {
+      document.getElementById('photo-viewer-modal').classList.add('hidden');
+      document.getElementById('photo-viewer-modal').classList.remove('flex');
+      document.getElementById('photo-viewer-img').src = '';
+    }
+
+    function renderPhotoThumbnails(inPhoto, outPhoto, labelPrefix) {
+      const parts = [];
+      if (inPhoto) {
+        parts.push(`<img src="${inPhoto}" alt="Masuk" title="Lihat Foto Masuk" onclick="openPhotoViewer('${inPhoto}', '${labelPrefix} - Foto Masuk')" class="w-8 h-8 rounded-lg object-cover border border-[#d4af37] cursor-pointer hover:scale-110 transition" />`);
+      }
+      if (outPhoto) {
+        parts.push(`<img src="${outPhoto}" alt="Pulang" title="Lihat Foto Pulang" onclick="openPhotoViewer('${outPhoto}', '${labelPrefix} - Foto Pulang')" class="w-8 h-8 rounded-lg object-cover border border-[#0f3d34] cursor-pointer hover:scale-110 transition" />`);
+      }
+      return parts.length > 0 ? `<div class="flex items-center gap-1.5">${parts.join('')}</div>` : '<span class="text-xs text-[#8a6815]">-</span>';
+    }
     }
 
     async function handleAbsenPulang() {
@@ -1039,7 +1222,7 @@
       const tbody = document.getElementById('employee-history-body');
       tbody.innerHTML = '';
       if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#8a6815] text-xs">Belum ada riwayat absensi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-[#8a6815] text-xs">Belum ada riwayat absensi.</td></tr>';
         return;
       }
       logs.forEach((item) => {
@@ -1050,6 +1233,7 @@
           : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#e5c158]/30 text-[#8a6510] border border-[#c59b27]/40">Terlambat</span>';
         const tasks = Array.isArray(item.tasks_completed) ? item.tasks_completed.map((t) => t.judul).join(', ') : '';
         const workText = [item.work_summary, tasks].filter(Boolean).join(' • ') || '-';
+        const photosHtml = renderPhotoThumbnails(item.check_in_photo, item.check_out_photo, item.attendance_date);
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-[#fdf7e5] transition';
@@ -1057,6 +1241,7 @@
           <td class="py-3 px-3 font-semibold text-[#0f3d34] whitespace-nowrap">${item.attendance_date}</td>
           <td class="py-3 px-3 text-[#0f3d34]">${inTime}</td>
           <td class="py-3 px-3 text-[#0f3d34]">${outTime}</td>
+          <td class="py-3 px-3">${photosHtml}</td>
           <td class="py-3 px-3">${badge}</td>
           <td class="py-3 px-3 text-[#4c4228] text-xs max-w-xs">${workText}</td>
         `;
@@ -1386,7 +1571,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-[#8a6815] text-xs">Tidak ada data absensi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-[#8a6815] text-xs">Tidak ada data absensi.</td></tr>';
         return;
       }
 
@@ -1401,6 +1586,8 @@
         const workText = [item.work_summary, tasks, item.notes ? `Catatan: ${item.notes}` : ''].filter(Boolean).join(' • ') || '-';
         const contactHtml = [emp.email || '', emp.phone || ''].filter(Boolean).join('<br/>') || '-';
         const divLabel = emp.division ? ` • ${emp.division}` : '';
+        const safeName = (emp.full_name || 'Karyawan').replace(/'/g, '');
+        const photosHtml = renderPhotoThumbnails(item.check_in_photo, item.check_out_photo, `${safeName} (${item.attendance_date})`);
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-[#fdf7e5] transition';
@@ -1410,6 +1597,7 @@
           <td class="py-3 px-3 text-[#0f3d34] whitespace-nowrap">${item.attendance_date}</td>
           <td class="py-3 px-3 text-[#0f3d34]">${inTime}</td>
           <td class="py-3 px-3 text-[#0f3d34]">${outTime}</td>
+          <td class="py-3 px-3">${photosHtml}</td>
           <td class="py-3 px-3">${badge}</td>
           <td class="py-3 px-3 text-[#7c5e14] text-xs">${item.check_in_distance_m ?? '-'} m</td>
           <td class="py-3 px-3 text-[#4c4228] text-xs max-w-xs">${workText}</td>
