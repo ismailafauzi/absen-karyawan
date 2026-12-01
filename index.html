@@ -4,191 +4,227 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PORTAL ABSENSI KARYAWAN PONPES AL BASHIROH PURWAKARTA</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Amiri (untuk aksen kaligrafi/arabik yang serasi) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Supabase JS v2 CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            arabic: ['Amiri', 'serif'],
-          },
-          colors: {
-            bashiroh: {
-              cream: '#fcfaf2',
-              ivory: '#f5efe0',
-              gold: '#d4af37',
-              goldDark: '#b88917',
-              forest: '#143d36',
-              forestLight: '#1e544a',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Tipografi utama dan latar belakang putih keemasan bergradasi lembut */
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top, #fffdf7 0%, #f5efe0 55%, #ede3ca 100%);
-      color: #143d36;
+      background-color: #fbf8f1;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(229, 193, 88, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(197, 155, 39, 0.18) 0%, transparent 40%),
+        linear-gradient(180deg, #fdfbf5 0%, #f8f2e2 55%, #f4ebd4 100%);
+      color: #0f3d34;
     }
-    .gold-cream-card {
-      background: linear-gradient(145deg, #fffdf8 0%, #fcfaf2 65%, #f6edd7 100%);
-      border: 1px solid #e2cb8b;
+
+    /* Kartu putih keemasan dengan bingkai emas halus dan bayangan lembut */
+    .al-card {
+      background: linear-gradient(165deg, #ffffff 0%, #fffdf7 58%, #faf2dc 100%);
+      border: 1.5px solid #d8b44c;
+      box-shadow:
+        0 10px 25px -10px rgba(15, 61, 52, 0.12),
+        0 4px 12px -4px rgba(197, 155, 39, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .gold-badge-ring {
-      background: radial-gradient(circle at 35% 30%, #fffdf7 0%, #f7efd8 72%, #ead599 100%);
-      box-shadow: 0 6px 18px rgba(184, 137, 23, 0.22), inset 0 0 0 2px #d4af37;
+
+    /* Kartu utama hijau zamrud gelap dengan aksen emas metalik */
+    .al-emerald-card {
+      background: linear-gradient(145deg, #0b2e27 0%, #0f3d34 55%, #17574a 100%);
+      border: 1.5px solid #e5c158;
+      box-shadow:
+        0 14px 28px -12px rgba(11, 46, 39, 0.45),
+        inset 0 1px 0 rgba(229, 193, 88, 0.35);
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f5efe0; }
-    ::-webkit-scrollbar-thumb { background: #cbb06a; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #b88917; }
+
+    /* Tombol emas metalik berkelas */
+    .btn-gold {
+      background: linear-gradient(135deg, #dfb646 0%, #c59b27 52%, #a57d16 100%);
+      color: #ffffff;
+      border: 1px solid #f0d378;
+      box-shadow: 0 6px 16px -4px rgba(156, 118, 21, 0.45);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e8c359 0%, #cf9e22 52%, #9a7311 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Tombol hijau zamrud utama */
+    .btn-emerald {
+      background: linear-gradient(135deg, #16594c 0%, #0f3d34 60%, #092923 100%);
+      color: #fff6d6;
+      border: 1px solid #d8b44c;
+      box-shadow: 0 6px 16px -4px rgba(15, 61, 52, 0.38);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d6d5d 0%, #144d42 60%, #0c352d 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Input form dengan border emas keemasan yang jelas saat fokus */
+    .al-input {
+      background-color: #ffffff;
+      border: 1px solid #dec068;
+      color: #0f3d34;
+      transition: all 0.2s ease;
+    }
+    .al-input:focus {
+      outline: none;
+      border-color: #c59b27;
+      box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.32);
+    }
+
+    /* Header strip keemasan */
+    .al-header {
+      background: linear-gradient(90deg, #fffdf8 0%, #fbf3dc 50%, #fffdf8 100%);
+      border-bottom: 2px solid #d4af37;
+      box-shadow: 0 6px 20px -8px rgba(156, 118, 21, 0.22);
+    }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Template Logo Melingkar Ponpes Al Bashiroh (Digunakan di Header & Area Login) -->
+  <!-- Template Logo Melingkar Ponpes Al Bashiroh (Latar Putih Keemasan & Hijau Zamrud) -->
   <template id="al-bashiroh-logo-template">
-    <div class="relative rounded-full gold-badge-ring p-1 flex items-center justify-center select-none shrink-0">
-      <svg viewBox="0 0 240 240" class="w-full h-full" aria-label="Logo Ponpes Al Bashiroh Purwakarta">
-        <!-- Latar Belakang Krem Keemasan -->
-        <circle cx="120" cy="120" r="114" fill="#fbf6e4" stroke="#143d36" stroke-width="7" />
-        <circle cx="120" cy="120" r="103" fill="none" stroke="#c59624" stroke-width="3" />
-
-        <!-- Garis Pancaran Halus -->
-        <g stroke="#e6d7b0" stroke-width="2" stroke-linecap="round">
-          <line x1="120" y1="24" x2="120" y2="44" />
-          <line x1="68" y1="36" x2="80" y2="54" />
-          <line x1="172" y1="36" x2="160" y2="54" />
-          <line x1="34" y1="76" x2="52" y2="85" />
-          <line x1="206" y1="76" x2="188" y2="85" />
-          <line x1="26" y1="122" x2="46" y2="122" />
-          <line x1="214" y1="122" x2="194" y2="122" />
-        </g>
-
-        <!-- Pilar & Gerbang Mihrab Hijau Tua -->
-        <path d="M74 134 V72 L120 42 L166 72 V134" fill="none" stroke="#143d36" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
-        <line x1="91" y1="134" x2="91" y2="79" stroke="#143d36" stroke-width="6.5" stroke-linecap="round" />
-        <line x1="149" y1="134" x2="149" y2="79" stroke="#143d36" stroke-width="6.5" stroke-linecap="round" />
-
-        <!-- Aksen Gerbang Emas -->
-        <defs>
-          <linearGradient id="goldGateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f5d462" />
-            <stop offset="50%" stop-color="#d4af37" />
-            <stop offset="100%" stop-color="#9e7210" />
-          </linearGradient>
-        </defs>
-        <path d="M104 134 V83 L120 70 L136 83 V134" fill="none" stroke="url(#goldGateGrad)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
-
-        <!-- Kaligrafi Arab Utama -->
-        <text x="120" y="164" text-anchor="middle" fill="#143d36" font-family="'Amiri', serif" font-size="31" font-weight="700">البصيرة</text>
-        <text x="120" y="137" text-anchor="middle" fill="#b88917" font-family="'Amiri', serif" font-size="14" font-weight="700">معهد</text>
-
-        <!-- Sub-kaligrafi Keemasan -->
-        <text x="120" y="187" text-anchor="middle" fill="#9e7210" font-family="'Amiri', serif" font-size="14.5" font-weight="700">لتدبر القرآن الكريم</text>
-      </svg>
-    </div>
+    <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-sm" aria-label="Logo Ponpes Al Bashiroh Purwakarta">
+      <defs>
+        <radialGradient id="goldCreamBg" cx="50%" cy="42%" r="58%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="62%" stop-color="#fbf3da" />
+          <stop offset="100%" stop-color="#f1dfb0" />
+        </radialGradient>
+        <linearGradient id="goldPillarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5d775" />
+          <stop offset="50%" stop-color="#d4a42a" />
+          <stop offset="100%" stop-color="#9c7311" />
+        </linearGradient>
+        <linearGradient id="emeraldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#195c4f" />
+          <stop offset="100%" stop-color="#0b2e27" />
+        </linearGradient>
+      </defs>
+      <!-- Cincin terluar hijau zamrud -->
+      <circle cx="120" cy="120" r="115" fill="url(#emeraldRingGrad)" />
+      <!-- Lingkaran dalam putih keemasan -->
+      <circle cx="120" cy="120" r="106" fill="url(#goldCreamBg)" stroke="#c59b27" stroke-width="4" />
+      <!-- Garis pancaran cahaya lembut -->
+      <g stroke="#e3c878" stroke-width="2" stroke-linecap="round" opacity="0.7">
+        <line x1="120" y1="22" x2="120" y2="38" />
+        <line x1="72" y1="30" x2="80" y2="44" />
+        <line x1="168" y1="30" x2="160" y2="44" />
+        <line x1="36" y1="64" x2="49" y2="73" />
+        <line x1="204" y1="64" x2="191" y2="73" />
+        <line x1="24" y1="112" x2="40" y2="115" />
+        <line x1="216" y1="112" x2="200" y2="115" />
+      </g>
+      <!-- Pilar kubah & gerbang Al Bashiroh -->
+      <g>
+        <rect x="64" y="66" width="14" height="72" rx="3" fill="#0f3d34" />
+        <rect x="86" y="78" width="12" height="60" rx="2" fill="#0f3d34" />
+        <rect x="142" y="78" width="12" height="60" rx="2" fill="#0f3d34" />
+        <rect x="162" y="66" width="14" height="72" rx="3" fill="#0f3d34" />
+        <path d="M78 66 L120 42 L162 66 L162 78 L120 54 L78 78 Z" fill="#0f3d34" />
+        <!-- Gerbang tengah emas -->
+        <path d="M104 138 L104 82 L120 70 L136 82 L136 138 L126 138 L126 88 L120 83 L114 88 L114 138 Z" fill="url(#goldPillarGrad)" />
+      </g>
+      <!-- Kaligrafi & identitas -->
+      <text x="120" y="152" text-anchor="middle" fill="#b88917" font-size="15" font-weight="700">معهد</text>
+      <text x="120" y="182" text-anchor="middle" fill="#0f3d34" font-size="27" font-weight="800">البصيرة</text>
+      <text x="120" y="203" text-anchor="middle" fill="#9c7615" font-size="11.5" font-weight="700">لتدبر القرآن الكريم</text>
+    </svg>
   </template>
 
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
   <!-- Modal PIN Admin -->
-  <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#143d36]/60 backdrop-blur-sm p-4">
-    <div class="gold-cream-card rounded-2xl shadow-xl max-w-xs w-full p-6">
-      <div class="text-center mb-4">
-        <div id="admin-modal-logo" class="w-16 h-16 mx-auto mb-3"></div>
-        <h3 class="text-base font-bold text-[#143d36]">Akses Panel Admin</h3>
-        <p class="text-xs text-[#6e5820] mt-1">Masukkan PIN Admin Ponpes Al Bashiroh</p>
+  <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09241e]/60 backdrop-blur-xs p-4">
+    <div class="al-card rounded-2xl max-w-sm w-full p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div id="admin-modal-logo" class="w-11 h-11 shrink-0"></div>
+        <div>
+          <h3 class="text-base font-bold text-[#0f3d34]">Akses Panel Admin</h3>
+          <p class="text-xs text-[#8a6815]">Masukkan PIN administrator untuk melanjutkan</p>
+        </div>
       </div>
       <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-        <input type="password" id="input-admin-pin" inputmode="numeric" placeholder="PIN Admin (default: 123456)" required class="w-full text-center tracking-widest text-base font-bold rounded-xl border border-[#d4af37] bg-white px-3.5 py-2.5 text-[#143d36] focus:border-[#b88917] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30" />
-        <div class="flex gap-2">
-          <button type="button" onclick="closeAdminPinModal()" class="flex-1 py-2 text-sm font-medium text-[#143d36] bg-[#f5efe0] hover:bg-[#eadcb8] border border-[#d4af37]/60 rounded-xl transition">Batal</button>
-          <button type="submit" class="flex-1 py-2 text-sm font-semibold text-white bg-[#143d36] hover:bg-[#1e544a] rounded-xl transition">Masuk</button>
+        <div>
+          <label class="block text-xs font-semibold text-[#0f3d34] mb-1">PIN Admin</label>
+          <input type="password" id="input-admin-pin" required placeholder="Masukkan PIN" class="al-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminPinModal()" class="px-4 py-2 rounded-xl bg-[#f7efd8] hover:bg-[#efe1b8] border border-[#d8b44c] text-[#0f3d34] text-sm font-semibold transition">Batal</button>
+          <button type="submit" class="btn-emerald px-4 py-2 rounded-xl text-sm font-semibold transition">Masuk</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Modal Edit Karyawan -->
-  <div id="edit-emp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#143d36]/60 backdrop-blur-sm p-4">
-    <div class="gold-cream-card rounded-2xl shadow-xl max-w-md w-full p-6">
-      <h3 class="text-base font-bold text-[#143d36] mb-4">Edit Data Karyawan</h3>
+  <div id="edit-emp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09241e]/60 backdrop-blur-xs p-4">
+    <div class="al-card rounded-2xl max-w-md w-full p-6">
+      <h3 class="text-base font-bold text-[#0f3d34] mb-4">Edit Data Karyawan</h3>
       <form onsubmit="saveEditEmployee(event)" class="space-y-3">
         <input type="hidden" id="edit-emp-id" />
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">Kode Karyawan</label>
-            <input type="text" id="edit-emp-code" required class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Kode Karyawan</label>
+            <input type="text" id="edit-emp-code" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">PIN Login</label>
-            <input type="text" id="edit-emp-pin" required class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">PIN Login</label>
+            <input type="text" id="edit-emp-pin" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#6e5820] mb-1">Nama Lengkap</label>
-          <input type="text" id="edit-emp-name" required class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+          <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Nama Lengkap</label>
+          <input type="text" id="edit-emp-name" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">Email</label>
-            <input type="email" id="edit-emp-email" placeholder="nama@albashiroh.id" class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Email</label>
+            <input type="email" id="edit-emp-email" placeholder="nama@albashiroh.id" class="al-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">No. HP / WhatsApp</label>
-            <input type="tel" id="edit-emp-phone" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">No. HP / WhatsApp</label>
+            <input type="tel" id="edit-emp-phone" placeholder="0812xxxxxxxx" class="al-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#6e5820] mb-1">Divisi / Bagian / Jabatan</label>
-          <input type="text" id="edit-emp-division" class="w-full rounded-xl border border-[#d4af37]/70 bg-white px-3 py-2 text-sm text-[#143d36]" />
+          <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Divisi / Bagian</label>
+          <input type="text" id="edit-emp-division" class="al-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeEditEmpModal()" class="px-4 py-2 text-sm font-medium text-[#143d36] bg-[#f5efe0] hover:bg-[#eadcb8] rounded-xl">Batal</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-[#143d36] hover:bg-[#1e544a] rounded-xl">Simpan Perubahan</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditEmpModal()" class="px-4 py-2 rounded-xl bg-[#f7efd8] hover:bg-[#efe1b8] border border-[#d8b44c] text-[#0f3d34] text-sm font-semibold transition">Batal</button>
+          <button type="submit" class="btn-emerald px-4 py-2 rounded-xl text-sm font-semibold transition">Simpan Perubahan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Top Navigation Bar (Putih Keemasan + Hijau Tua) -->
-  <header class="bg-gradient-to-r from-[#fffdf7] via-[#fcfaf2] to-[#f6edd7] border-b-2 border-[#d4af37]/70 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+  <!-- Top Header -->
+  <header class="al-header sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div id="header-logo-slot" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0"></div>
+        <div id="header-logo-slot" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full p-0.5 bg-gradient-to-br from-[#e5c158] via-[#c59b27] to-[#8f6a10] shadow-sm"></div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-bold text-[#143d36] text-xs sm:text-base md:text-lg leading-snug tracking-tight">
-              PORTAL ABSENSI KARYAWAN PONPES AL BASHIROH PURWAKARTA
-            </h1>
-            <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f5efe0] text-[#8a6510] border border-[#d4af37]/60">
-              <span id="conn-dot" class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
-              <span id="conn-text">Memeriksa DB</span>
-            </span>
-          </div>
-          <p class="text-[11px] sm:text-xs text-[#6e5820] truncate">
+          <h1 class="font-extrabold text-[#0f3d34] text-xs sm:text-base md:text-lg leading-snug tracking-tight">
+            PORTAL ABSENSI KARYAWAN PONPES AL BASHIROH PURWAKARTA
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-[#9c7615] truncate">
             Sistem Absensi GPS, Jadwal Kerja &amp; Catatan Pekerjaan Harian
           </p>
         </div>
       </div>
 
-      <div class="flex items-center bg-[#f5efe0] p-1 rounded-xl border border-[#d4af37]/70 shrink-0">
-        <button id="tab-karyawan" onclick="switchRole('karyawan')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#143d36] text-[#fff8e1] shadow-sm">
+      <div class="flex items-center bg-[#f6ebd0] p-1 rounded-xl border border-[#d4af37] shrink-0 shadow-inner">
+        <button id="tab-karyawan" onclick="switchRole('karyawan')" class="btn-emerald px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
           Karyawan
         </button>
-        <button id="tab-admin" onclick="requestAdminAccess()" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#143d36] hover:bg-[#eadcb8]/60">
+        <button id="tab-admin" onclick="requestAdminAccess()" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#0f3d34] hover:bg-[#ebd7a4]">
           Admin
         </button>
       </div>
@@ -198,171 +234,161 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- Banner Status Database (Tanpa Form URL/Key di Tampilan Depan) -->
-    <div id="setup-banner" class="hidden mb-6 gold-cream-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#143d36] text-[#f5d462] flex items-center justify-center shrink-0 mt-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
-        </div>
-        <div>
-          <p id="setup-banner-title" class="text-sm font-bold text-[#143d36]">Konfigurasi Supabase Diatur di Dalam Kode HTML</p>
-          <p id="setup-banner-desc" class="text-xs text-[#6e5820] mt-0.5">
-            Isi <code class="font-mono bg-white/80 px-1.5 py-0.5 rounded border border-[#d4af37]/50">SUPABASE_CONFIG</code> di dalam blok <code class="font-mono bg-white/80 px-1.5 py-0.5 rounded border border-[#d4af37]/50">&lt;script&gt;</code> pada file <code class="font-mono">absensi-gps.html</code> untuk menghubungkan ke database Supabase.
-          </p>
-        </div>
-      </div>
-      <span class="px-3 py-1.5 rounded-xl bg-[#143d36] text-[#f5d462] text-xs font-semibold shrink-0 self-start sm:self-center">
-        Mode Kode HTML
-      </span>
-    </div>
-
     <!-- ==================== MODE KARYAWAN ==================== -->
     <section id="view-karyawan" class="space-y-6">
-      <!-- Top Grid: Jam & Login Karyawan (Email / No. HP + PIN) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Live Clock & Schedule (Nuansa Hijau Tua & Keemasan) -->
-        <div class="bg-gradient-to-br from-[#143d36] via-[#18483f] to-[#0f2f29] rounded-2xl p-6 text-[#fffdf7] shadow-md border border-[#d4af37]/70 flex flex-col justify-between">
+
+      <!-- Top Row: Jam & Jadwal Kerja (Hijau Zamrud + Emas) + Login & GPS (Putih Keemasan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Clock & Work Schedule Card -->
+        <div class="lg:col-span-5 al-emerald-card text-[#fffdf7] rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-[#e5c158]/15 pointer-events-none"></div>
           <div>
-            <div class="flex items-center justify-between gap-2 text-[#f3dc94] text-xs font-medium uppercase tracking-wider mb-2">
-              <span id="current-date-display">Memuat tanggal...</span>
-              <span id="schedule-badge" class="px-2.5 py-0.5 rounded-full bg-[#d4af37]/25 text-[#f7e29c] border border-[#d4af37]/50 text-xs font-semibold">...</span>
+            <div class="flex items-center justify-between gap-2">
+              <span id="current-date-display" class="text-xs font-semibold text-[#f3d67a] uppercase tracking-wider">-</span>
+              <span id="schedule-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold border">-</span>
             </div>
-            <div id="live-clock" class="text-4xl sm:text-5xl font-bold tracking-tight my-2 text-[#fffdf7]">00:00:00</div>
-            <p class="text-[#e7d6a5] text-xs sm:text-sm" id="schedule-info-text">Masuk: 07:30 - 08:30 | Pulang: 16:00 - 19:00</p>
+            <div id="live-clock" class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-3 text-[#ffffff]">00:00:00</div>
+            <p id="schedule-info-text" class="text-xs sm:text-sm text-[#f7e7b2] mt-2 font-medium">-</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-[#d4af37]/30 flex items-center justify-between text-xs text-[#e7d6a5]">
-            <span id="office-name-badge">Lokasi: Ponpes Al Bashiroh</span>
-            <span>WIB (Asia/Jakarta)</span>
+          <div class="mt-6 pt-4 border-t border-[#e5c158]/30 flex items-center justify-between text-xs text-[#f3d67a]">
+            <span id="office-name-badge" class="font-semibold truncate">Lokasi: Ponpes Al Bashiroh Purwakarta</span>
+            <span class="shrink-0 ml-2 px-2 py-0.5 rounded bg-[#e5c158]/20 text-[#ffe699] font-semibold">WIB</span>
           </div>
         </div>
 
-        <!-- Login Karyawan (Email / No. HP + PIN) & Status GPS -->
-        <div class="lg:col-span-2 gold-cream-card rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-5">
-          <!-- Form Login Karyawan (jika belum login) -->
-          <div id="emp-login-box" class="space-y-3">
-            <div class="flex items-center gap-3 pb-2 border-b border-[#e2cb8b]">
-              <div id="login-card-logo" class="w-11 h-11 shrink-0"></div>
+        <!-- Login Karyawan & GPS Check-in/out Card -->
+        <div class="lg:col-span-7 al-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+
+          <!-- Form Login Karyawan (Email atau No. HP + PIN) -->
+          <div id="emp-login-box">
+            <div class="flex items-center gap-3 mb-3">
+              <div id="login-card-logo" class="w-10 h-10 shrink-0"></div>
               <div>
-                <h2 class="text-sm font-bold text-[#143d36]">Login Karyawan Ponpes Al Bashiroh</h2>
-                <p class="text-xs text-[#6e5820]">Masuk menggunakan <span class="font-semibold">Email</span> atau <span class="font-semibold">No. HP</span> terdaftar beserta PIN Anda.</p>
+                <h2 class="text-sm font-bold text-[#0f3d34]">Login Karyawan Ponpes Al Bashiroh</h2>
+                <p class="text-xs text-[#8a6815]">Masuk menggunakan Email atau No. HP terdaftar beserta PIN Anda</p>
               </div>
             </div>
-
-            <form onsubmit="loginEmployee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-              <div class="sm:col-span-5">
-                <label class="block text-xs font-semibold text-[#6e5820] uppercase tracking-wider mb-1">Email atau No. HP</label>
-                <input type="text" id="employee-identifier-input" placeholder="contoh@albashiroh.id / 0812..." required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3.5 py-2.5 text-sm text-[#143d36] focus:border-[#143d36] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30" />
-              </div>
-              <div class="sm:col-span-4">
-                <label class="block text-xs font-semibold text-[#6e5820] uppercase tracking-wider mb-1">PIN Karyawan</label>
-                <input type="password" id="employee-pin-input" inputmode="numeric" placeholder="Masukkan PIN" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3.5 py-2.5 text-sm text-[#143d36] focus:border-[#143d36] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30" />
+            <form onsubmit="loginEmployee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-[#0f3d34] mb-1">Email atau No. HP</label>
+                <input type="text" id="employee-identifier-input" required placeholder="contoh@albashiroh.id / 0812..." class="al-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" />
               </div>
               <div class="sm:col-span-3">
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#143d36] hover:bg-[#1e544a] text-[#fff8e1] text-sm font-semibold shadow-sm transition">
+                <label class="block text-[11px] font-semibold text-[#0f3d34] mb-1">PIN Karyawan</label>
+                <input type="password" id="employee-pin-input" required placeholder="PIN" class="al-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" />
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="submit" class="btn-emerald w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition">
                   Masuk
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Info Karyawan Aktif (jika sudah login) -->
-          <div id="emp-active-box" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fffdf7] border border-[#d4af37] rounded-xl p-3.5">
-            <div class="flex items-center gap-3">
-              <div id="active-emp-logo" class="w-11 h-11 shrink-0"></div>
-              <div>
-                <p class="text-[11px] text-[#9e7210] font-bold uppercase tracking-wider">Karyawan Terdaftar Aktif</p>
-                <p class="text-base font-bold text-[#143d36]" id="active-emp-name">-</p>
-                <p class="text-xs text-[#6e5820]" id="active-emp-meta">-</p>
-                <p class="text-xs text-[#143d36]/80 mt-0.5" id="active-emp-contact">-</p>
+          <!-- Karyawan Aktif -->
+          <div id="emp-active-box" class="hidden items-center justify-between bg-gradient-to-r from-[#fff8e3] to-[#f6e8be] border border-[#d4af37] rounded-xl px-4 py-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="active-emp-logo" class="w-10 h-10 shrink-0"></div>
+              <div class="min-w-0">
+                <p id="active-emp-name" class="text-sm font-bold text-[#0f3d34] truncate">-</p>
+                <p id="active-emp-meta" class="text-xs font-medium text-[#8a6815] truncate">-</p>
+                <p id="active-emp-contact" class="text-[11px] text-[#0f3d34]/80 truncate">-</p>
               </div>
             </div>
-            <button onclick="logoutEmployee()" class="px-3.5 py-1.5 rounded-lg bg-[#f5efe0] hover:bg-[#eadcb8] border border-[#d4af37]/70 text-xs font-semibold text-[#143d36] transition self-start sm:self-center">
-              Keluar Akun
+            <button onclick="logoutEmployee()" class="text-xs font-semibold text-rose-700 hover:text-rose-900 bg-white/80 hover:bg-white border border-rose-200 px-3 py-1.5 rounded-lg transition shrink-0 ml-2">
+              Keluar
             </button>
           </div>
 
-          <!-- GPS Status & Action Buttons -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-3 border-t border-[#e2cb8b]">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-semibold text-[#6e5820] uppercase tracking-wider">Status GPS &amp; Radius</span>
-                <button type="button" onclick="getGPSLocation()" class="text-xs font-semibold text-[#143d36] hover:text-[#9e7210] underline">Perbarui GPS</button>
-              </div>
-              <div class="rounded-xl border border-[#e2cb8b] bg-white px-3.5 py-2 flex items-center gap-2.5">
-                <span id="gps-dot" class="w-3 h-3 rounded-full bg-[#d4af37] animate-pulse shrink-0"></span>
+          <!-- GPS Status Box -->
+          <div class="bg-[#fdf9ee] border border-[#e3c672] rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-[#9c7615] uppercase tracking-wider">Status GPS &amp; Radius</span>
+              <button onclick="getGPSLocation()" class="text-xs font-semibold text-[#0f3d34] hover:text-[#9c7615] underline">
+                Perbarui GPS
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span id="gps-dot" class="w-3 h-3 rounded-full bg-[#c59b27] shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="gps-status-text" class="text-sm font-semibold text-[#143d36] truncate">Mendeteksi lokasi...</p>
-                  <p id="gps-distance-text" class="text-xs text-[#6e5820] truncate">Menunggu koordinat</p>
+                  <p id="gps-status-text" class="text-sm font-bold text-[#0f3d34] truncate">Mendeteksi lokasi...</p>
+                  <p id="gps-distance-text" class="text-xs text-[#7c5e14] truncate">Menghitung jarak ke lokasi Ponpes</p>
                 </div>
               </div>
-              <label class="inline-flex items-center gap-2 mt-2 cursor-pointer select-none">
-                <input type="checkbox" id="simulasi-lokasi" onchange="toggleSimulation()" class="w-4 h-4 text-[#143d36] rounded border-[#d4af37]" />
-                <span class="text-xs font-medium text-[#6e5820]">Mode Simulasi Di Area Ponpes (Testing)</span>
-              </label>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-absen-masuk" onclick="handleAbsenMasuk()" disabled class="btn-emerald disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                  Absen Masuk
+                </button>
+                <button id="btn-absen-pulang" onclick="handleAbsenPulang()" disabled class="btn-gold disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                  Absen Pulang
+                </button>
+              </div>
             </div>
-
-            <div class="flex items-center gap-3 sm:justify-end">
-              <button id="btn-absen-masuk" onclick="handleAbsenMasuk()" disabled class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#143d36] hover:bg-[#1e544a] disabled:bg-[#e5dcc5] disabled:text-[#9b8c68] disabled:cursor-not-allowed text-[#fffdf7] text-sm font-semibold shadow-sm transition">
-                Absen Masuk
-              </button>
-              <button id="btn-absen-pulang" onclick="handleAbsenPulang()" disabled class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#b88917] hover:bg-[#9c7210] disabled:bg-[#e5dcc5] disabled:text-[#9b8c68] disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition">
-                Absen Pulang
-              </button>
+            <div class="mt-3 pt-2.5 border-t border-[#ebd596] flex items-center justify-between text-xs text-[#7c5e14]">
+              <label class="flex items-center gap-2 cursor-pointer select-none font-medium">
+                <input type="checkbox" id="simulasi-lokasi" onchange="toggleSimulation()" class="rounded border-[#c59b27] text-[#0f3d34] focus:ring-[#c59b27]" />
+                <span>Mode Simulasi Di Area Ponpes</span>
+              </label>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Pekerjaan Harian & Riwayat -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Input Pekerjaan Harian -->
-        <div class="gold-cream-card rounded-2xl p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-bold text-[#143d36]">Pekerjaan yang Dikerjakan</h2>
-            <span id="today-attendance-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5efe0] text-[#6e5820] border border-[#d4af37]/50">Belum Absen</span>
+      <!-- Bottom Row: Pekerjaan yang Dikerjakan + Riwayat Absensi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Pekerjaan yang Dikerjakan -->
+        <div class="lg:col-span-5 al-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#ebd596] pb-3">
+            <h2 class="text-base font-bold text-[#0f3d34]">Pekerjaan yang Dikerjakan</h2>
+            <span id="today-attendance-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full">-</span>
           </div>
 
-          <!-- Tambah Tugas Dinamis -->
-          <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1.5">Rincian Item Pekerjaan Hari Ini</label>
-            <form onsubmit="addTaskToday(event)" class="flex gap-2 mb-2.5">
-              <input type="text" id="task-input" placeholder="Contoh: Pengajaran kitab / rekap administrasi..." required class="flex-1 rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36] focus:border-[#143d36] focus:outline-none" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#143d36] hover:bg-[#1e544a] text-[#fff8e1] text-sm font-semibold transition">+</button>
-            </form>
-            <ul id="today-task-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></ul>
-          </div>
+          <form onsubmit="addTaskToday(event)" class="flex gap-2">
+            <input type="text" id="task-input" placeholder="Rincian item pekerjaan hari ini..." class="al-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
+            <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-sm font-bold transition">+</button>
+          </form>
+
+          <ul id="today-task-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></ul>
 
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">Ringkasan Pekerjaan Harian</label>
-            <textarea id="work-summary-input" rows="2" placeholder="Tuliskan ringkasan pekerjaan utama hari ini..." class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36] focus:border-[#143d36] focus:outline-none"></textarea>
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Ringkasan Pekerjaan Harian</label>
+            <textarea id="work-summary-input" rows="3" placeholder="Tuliskan ringkasan pekerjaan yang dikerjakan hari ini..." class="al-input w-full rounded-xl px-3.5 py-2 text-sm"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#6e5820] mb-1">Catatan Tambahan</label>
-            <input type="text" id="work-notes-input" placeholder="Kendala atau catatan khusus (opsional)" class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36] focus:border-[#143d36] focus:outline-none" />
+            <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Catatan Tambahan</label>
+            <input type="text" id="work-notes-input" placeholder="Kendala atau catatan khusus (opsional)" class="al-input w-full rounded-xl px-3.5 py-2 text-sm" />
           </div>
 
-          <button onclick="saveWorkProgress()" id="btn-save-work" disabled class="w-full py-2.5 rounded-xl bg-[#143d36] hover:bg-[#1e544a] disabled:bg-[#e5dcc5] disabled:text-[#9b8c68] text-[#fffdf7] text-xs font-semibold transition">
+          <button id="btn-save-work" onclick="saveWorkProgress()" disabled class="btn-emerald disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none w-full py-2.5 rounded-xl text-sm font-semibold transition">
             Simpan Laporan Pekerjaan
           </button>
         </div>
 
-        <!-- Riwayat Absensi Pribadi -->
-        <div class="lg:col-span-2 gold-cream-card rounded-2xl p-6 shadow-sm">
-          <h2 class="font-bold text-[#143d36] mb-4">Riwayat Absensi &amp; Pekerjaan Saya</h2>
+        <!-- Riwayat Absensi Karyawan -->
+        <div class="lg:col-span-7 al-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4 border-b border-[#ebd596] pb-3">
+            <h2 class="text-base font-bold text-[#0f3d34]">Riwayat Absensi &amp; Pekerjaan Saya</h2>
+            <span class="text-xs font-semibold text-[#9c7615]">30 Hari Terakhir</span>
+          </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-[#e2cb8b] text-xs font-semibold text-[#6e5820] uppercase tracking-wider">
-                  <th class="py-3 px-3">Tanggal</th>
-                  <th class="py-3 px-3">Masuk</th>
-                  <th class="py-3 px-3">Pulang</th>
-                  <th class="py-3 px-3">Status</th>
-                  <th class="py-3 px-3">Pekerjaan</th>
+                <tr class="border-b-2 border-[#e3c672] text-[11px] font-bold text-[#8a6815] uppercase bg-[#fdf7e7]">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Tanggal</th>
+                  <th class="py-2.5 px-3">Masuk</th>
+                  <th class="py-2.5 px-3">Pulang</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3 rounded-tr-lg">Pekerjaan</th>
                 </tr>
               </thead>
-              <tbody id="employee-history-body" class="divide-y divide-[#efe3c4] text-sm">
-                <tr><td colspan="5" class="py-8 text-center text-[#8a7646] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td></tr>
+              <tbody id="employee-history-body" class="divide-y divide-[#f1e2b8]">
+                <tr>
+                  <td colspan="5" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -372,164 +398,167 @@
 
     <!-- ==================== MODE ADMIN ==================== -->
     <section id="view-admin" class="hidden space-y-6">
+
       <!-- Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="gold-cream-card rounded-2xl p-5 shadow-sm">
-          <p class="text-xs font-semibold text-[#6e5820] uppercase">Karyawan Aktif</p>
-          <p id="stat-total-emp" class="text-2xl font-bold text-[#143d36] mt-1">0</p>
+        <div class="al-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-[#9c7615] uppercase">Hadir Tercatat</p>
+          <p id="stat-present-today" class="text-2xl font-extrabold text-[#0f3d34] mt-1">0</p>
         </div>
-        <div class="gold-cream-card rounded-2xl p-5 shadow-sm">
-          <p class="text-xs font-semibold text-[#6e5820] uppercase">Hadir Hari Ini</p>
-          <p id="stat-present-today" class="text-2xl font-bold text-[#143d36] mt-1">0</p>
+        <div class="al-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-[#9c7615] uppercase">Tepat Waktu</p>
+          <p id="stat-ontime-today" class="text-2xl font-extrabold text-[#166534] mt-1">0</p>
         </div>
-        <div class="gold-cream-card rounded-2xl p-5 shadow-sm">
-          <p class="text-xs font-semibold text-[#6e5820] uppercase">Tepat Waktu</p>
-          <p id="stat-ontime-today" class="text-2xl font-bold text-[#1e6b4b] mt-1">0</p>
+        <div class="al-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-[#9c7615] uppercase">Terlambat</p>
+          <p id="stat-late-today" class="text-2xl font-extrabold text-[#b88917] mt-1">0</p>
         </div>
-        <div class="gold-cream-card rounded-2xl p-5 shadow-sm">
-          <p class="text-xs font-semibold text-[#6e5820] uppercase">Terlambat</p>
-          <p id="stat-late-today" class="text-2xl font-bold text-[#b88917] mt-1">0</p>
+        <div class="al-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-[#9c7615] uppercase">Belum Pulang</p>
+          <p id="stat-pending-checkout" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
         </div>
       </div>
 
       <!-- Pengaturan Lokasi, Jam Kerja, & Karyawan -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Pengaturan Lokasi Ponpes & PIN Admin -->
-        <div class="gold-cream-card rounded-2xl p-6 shadow-sm">
-          <h2 class="font-bold text-[#143d36] mb-4">Lokasi Ponpes &amp; PIN Admin</h2>
+
+        <!-- Pengaturan Lokasi GPS & Radius -->
+        <div class="al-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-bold text-[#0f3d34] border-b border-[#ebd596] pb-2">Pengaturan Lokasi &amp; Radius</h2>
           <form onsubmit="saveOfficeSettings(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-[#6e5820] mb-1">Nama Lokasi / Ponpes</label>
-              <input type="text" id="admin-office-name" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+              <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Nama Lokasi</label>
+              <input type="text" id="admin-office-name" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Latitude</label>
-                <input type="number" step="any" id="admin-lat" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Latitude</label>
+                <input type="number" step="any" id="admin-lat" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Longitude</label>
-                <input type="number" step="any" id="admin-lng" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Longitude</label>
+                <input type="number" step="any" id="admin-lng" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Radius (Meter)</label>
-                <input type="number" min="10" id="admin-radius" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Radius (Meter)</label>
+                <input type="number" min="10" id="admin-radius" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">PIN Admin</label>
-                <input type="text" id="admin-pin-setting" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">PIN Admin</label>
+                <input type="text" id="admin-pin-setting" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
             </div>
-            <button type="button" onclick="useMyCurrentLocation()" class="w-full py-2 px-4 rounded-xl bg-[#f5efe0] hover:bg-[#eadcb8] border border-[#d4af37]/70 text-[#143d36] text-xs font-semibold transition">
-              Ambil Koordinat Lokasi Saya Saat Ini
+            <button type="button" onclick="useMyCurrentLocation()" class="w-full py-2 px-4 rounded-xl bg-[#fbf3dc] hover:bg-[#f3e3b3] border border-[#d4af37] text-[#0f3d34] text-xs font-bold transition">
+              Ambil Lokasi Saat Ini
             </button>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#143d36] hover:bg-[#1e544a] text-[#fff8e1] text-sm font-semibold transition">
+            <button type="submit" class="btn-emerald w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition">
               Simpan Lokasi &amp; PIN
             </button>
           </form>
         </div>
 
         <!-- Pengaturan Hari & Jam Kerja -->
-        <div class="gold-cream-card rounded-2xl p-6 shadow-sm">
-          <h2 class="font-bold text-[#143d36] mb-4">Hari &amp; Jam Kerja</h2>
+        <div class="al-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-bold text-[#0f3d34] border-b border-[#ebd596] pb-2">Pengaturan Hari &amp; Jam Kerja</h2>
           <form onsubmit="saveScheduleSettings(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-[#6e5820] mb-1.5">Hari Kerja Aktif</label>
-              <div class="grid grid-cols-2 gap-1.5 text-xs" id="admin-days-container"></div>
+              <label class="block text-xs font-semibold text-[#0f3d34] mb-1.5">Hari Kerja Aktif</label>
+              <div id="admin-days-container" class="grid grid-cols-2 gap-1.5 text-xs"></div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Buka Absen Masuk</label>
-                <input type="time" id="admin-in-start" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Mulai Masuk</label>
+                <input type="time" id="admin-in-start" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Batas Tepat Waktu</label>
-                <input type="time" id="admin-in-deadline" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Batas Tepat Waktu</label>
+                <input type="time" id="admin-in-deadline" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Mulai Absen Pulang</label>
-                <input type="time" id="admin-out-start" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Mulai Pulang</label>
+                <input type="time" id="admin-out-start" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#6e5820] mb-1">Tutup Absen Pulang</label>
-                <input type="time" id="admin-out-end" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-sm text-[#143d36]" />
+                <label class="block text-xs font-semibold text-[#0f3d34] mb-1">Batas Akhir Pulang</label>
+                <input type="time" id="admin-out-end" required class="al-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
             </div>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#143d36] hover:bg-[#1e544a] text-[#fff8e1] text-sm font-semibold transition">
+            <button type="submit" class="btn-emerald w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition">
               Simpan Jadwal Kerja
             </button>
           </form>
         </div>
 
-        <!-- Kelola Karyawan (Email & No. HP) -->
-        <div class="gold-cream-card rounded-2xl p-6 shadow-sm flex flex-col">
-          <h2 class="font-bold text-[#143d36] mb-3">Kelola Karyawan (Email &amp; No. HP)</h2>
-          <form onsubmit="addEmployee(event)" class="space-y-2 mb-3">
+        <!-- Kelola Karyawan -->
+        <div class="al-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-bold text-[#0f3d34] border-b border-[#ebd596] pb-2">Kelola Data Karyawan</h2>
+          <form onsubmit="addEmployee(event)" class="space-y-2">
             <div class="grid grid-cols-2 gap-2">
-              <input type="text" id="new-emp-code" placeholder="Kode (AB-01)" required class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
-              <input type="text" id="new-emp-pin" placeholder="PIN (1234)" required class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
+              <input type="text" id="new-emp-code" required placeholder="Kode (cth: KRY-01)" class="al-input rounded-xl px-3 py-2 text-xs" />
+              <input type="text" id="new-emp-pin" required placeholder="PIN (cth: 1234)" class="al-input rounded-xl px-3 py-2 text-xs" />
             </div>
-            <input type="text" id="new-emp-name" placeholder="Nama Lengkap Karyawan" required class="w-full rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
+            <input type="text" id="new-emp-name" required placeholder="Nama Lengkap Karyawan" class="al-input w-full rounded-xl px-3 py-2 text-xs" />
             <div class="grid grid-cols-2 gap-2">
-              <input type="email" id="new-emp-email" placeholder="Email (opsional)" class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
-              <input type="tel" id="new-emp-phone" placeholder="No. HP (0812...)" class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
+              <input type="email" id="new-emp-email" placeholder="Email (opsional)" class="al-input rounded-xl px-3 py-2 text-xs" />
+              <input type="tel" id="new-emp-phone" placeholder="No. HP (0812...)" class="al-input rounded-xl px-3 py-2 text-xs" />
             </div>
             <div class="flex gap-2">
-              <input type="text" id="new-emp-div" placeholder="Divisi / Bagian" class="flex-1 rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs text-[#143d36]" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-[#143d36] hover:bg-[#1e544a] text-[#fff8e1] text-xs font-semibold transition">Tambah</button>
+              <input type="text" id="new-emp-div" placeholder="Divisi / Bagian" class="al-input flex-1 rounded-xl px-3 py-2 text-xs" />
+              <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold transition">Tambah</button>
             </div>
           </form>
-          <ul id="admin-employee-list" class="space-y-2 max-h-60 overflow-y-auto pr-1 flex-1"></ul>
+          <ul id="admin-employee-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></ul>
         </div>
       </div>
 
-      <!-- Rekap Absensi Seluruh Karyawan -->
-      <div class="gold-cream-card rounded-2xl p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <h2 class="font-bold text-[#143d36]">Rekap Absensi &amp; Pekerjaan Seluruh Karyawan</h2>
+      <!-- Rekap Absensi & Pekerjaan Seluruh Karyawan -->
+      <div class="al-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 border-b border-[#ebd596] pb-4">
+          <h2 class="font-bold text-[#0f3d34]">Rekap Absensi &amp; Pekerjaan Seluruh Karyawan</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="date" id="filter-date" onchange="fetchAdminRecap()" class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs font-medium text-[#143d36]" />
-            <input type="text" id="filter-name" oninput="renderAdminRecapTable()" placeholder="Cari nama / email / HP..." class="rounded-xl border border-[#d4af37]/80 bg-white px-3 py-2 text-xs font-medium text-[#143d36]" />
-            <button onclick="resetFilters()" class="px-3 py-2 rounded-xl bg-[#f5efe0] hover:bg-[#eadcb8] border border-[#d4af37]/70 text-[#143d36] text-xs font-semibold">Reset</button>
-            <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-[#b88917] hover:bg-[#9c7210] text-white text-xs font-semibold">Export CSV</button>
+            <input type="date" id="filter-date" onchange="fetchAdminRecap()" class="al-input rounded-xl px-3 py-2 text-xs font-medium" />
+            <input type="text" id="filter-name" oninput="renderAdminRecapTable()" placeholder="Cari nama / divisi..." class="al-input rounded-xl px-3 py-2 text-xs font-medium" />
+            <button onclick="resetFilters()" class="px-3 py-2 rounded-xl bg-[#fbf3dc] hover:bg-[#f3e3b3] border border-[#d4af37] text-[#0f3d34] text-xs font-semibold transition">Reset</button>
+            <button onclick="exportCSV()" class="btn-gold px-4 py-2 rounded-xl text-xs font-semibold transition">Export CSV</button>
           </div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-[#e2cb8b] text-xs font-semibold text-[#6e5820] uppercase tracking-wider">
-                <th class="py-3 px-3">Karyawan</th>
-                <th class="py-3 px-3">Kontak</th>
-                <th class="py-3 px-3">Tanggal</th>
-                <th class="py-3 px-3">Masuk</th>
-                <th class="py-3 px-3">Pulang</th>
-                <th class="py-3 px-3">Status</th>
-                <th class="py-3 px-3">Jarak</th>
-                <th class="py-3 px-3">Pekerjaan &amp; Catatan</th>
+              <tr class="border-b-2 border-[#e3c672] text-[11px] font-bold text-[#8a6815] uppercase bg-[#fdf7e7]">
+                <th class="py-2.5 px-3 rounded-tl-lg">Karyawan</th>
+                <th class="py-2.5 px-3">Kontak</th>
+                <th class="py-2.5 px-3">Tanggal</th>
+                <th class="py-2.5 px-3">Masuk</th>
+                <th class="py-2.5 px-3">Pulang</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3">Jarak</th>
+                <th class="py-2.5 px-3 rounded-tr-lg">Pekerjaan &amp; Catatan</th>
               </tr>
             </thead>
-            <tbody id="admin-recap-body" class="divide-y divide-[#efe3c4] text-sm"></tbody>
+            <tbody id="admin-recap-body" class="divide-y divide-[#f1e2b8]">
+              <tr>
+                <td colspan="8" class="py-8 text-center text-[#8a6815] text-xs">Memuat data rekap...</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </div>
-    </section>
 
+    </section>
   </main>
 
   <script>
     // =========================================================================
-    // KONFIGURASI SUPABASE (EDIT LANGSUNG DI DALAM FILE HTML INI, BUKAN DI UI)
-    // Ganti nilai url dan anonKey di bawah ini sesuai proyek Supabase Anda.
+    // KREDENSIAL KONEKSI LAYANAN
     // =========================================================================
-    const SUPABASE_CONFIG = {
-      url: "YOUR_SUPABASE_URL",
-      anonKey: "YOUR_SUPABASE_ANON_KEY",
-    };
+    const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaXBubmhnYnp3YXRkemJkbGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMjc3NDIsImV4cCI6MjEwMzkwMzc0Mn0.TviHZ5O25ZSif9DawhcywKD9c3d4bv3yGnLPGk6iMAU";
 
     const DAYS_ISO = [
       { id: 1, name: 'Senin' },
@@ -542,7 +571,7 @@
     ];
 
     let sbClient = null;
-    let hasContactColumns = true; // Otomatis menyesuaikan jika kolom email/phone belum ada di tabel employees
+    let hasContactColumns = true;
 
     let settings = {
       office_name: 'Ponpes Al Bashiroh Purwakarta',
@@ -566,6 +595,10 @@
 
     let currentGPS = { lat: null, lng: null, distance: null, error: null };
     let isSimulated = false;
+
+    function getFriendlyError(fallbackMsg) {
+      return fallbackMsg || 'Terjadi gangguan jaringan. Silakan coba beberapa saat lagi.';
+    }
 
     // ==================== RENDER LOGO MELINGKAR AL BASHIROH ====================
     function mountLogos() {
@@ -622,7 +655,7 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const styles = {
-        success: 'bg-[#143d36] text-[#fffdf7] border border-[#d4af37]',
+        success: 'bg-[#0f3d34] text-[#fff8e1] border border-[#e5c158]',
         error: 'bg-rose-700 text-white border border-rose-300',
         info: 'bg-[#b88917] text-white border border-[#f5d462]',
       };
@@ -636,81 +669,42 @@
       }, 3400);
     }
 
-    // ==================== INISIALISASI SUPABASE DARI KONFIGURASI HTML ====================
-    function isSupabaseConfigured() {
-      const u = (SUPABASE_CONFIG.url || '').trim();
-      const k = (SUPABASE_CONFIG.anonKey || '').trim();
-      return u && k && !u.includes('YOUR_SUPABASE_URL') && !k.includes('YOUR_SUPABASE_ANON_KEY');
-    }
-
-    function setBannerState(show, title = '', desc = '') {
-      const banner = document.getElementById('setup-banner');
-      if (!show) {
-        banner.classList.add('hidden');
-        return;
-      }
-      if (title) document.getElementById('setup-banner-title').textContent = title;
-      if (desc) document.getElementById('setup-banner-desc').innerHTML = desc;
-      banner.classList.remove('hidden');
-    }
-
+    // ==================== INISIALISASI KONEKSI ====================
     async function initSupabase() {
-      const badge = document.getElementById('conn-badge');
-      const dot = document.getElementById('conn-dot');
-      const text = document.getElementById('conn-text');
-
-      if (!isSupabaseConfigured()) {
-        sbClient = null;
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f5efe0] text-[#8a6510] border border-[#d4af37]/70';
-        dot.className = 'w-2 h-2 rounded-full bg-[#d4af37]';
-        text.textContent = 'Perlu Config HTML';
-        setBannerState(
-          true,
-          'Konfigurasi Supabase Belum Diisi di Kode HTML',
-          'Buka file <code class="font-mono">absensi-gps.html</code> pada editor kode, lalu isi <code class="font-mono bg-white/80 px-1.5 py-0.5 rounded border border-[#d4af37]/50">SUPABASE_CONFIG.url</code> dan <code class="font-mono bg-white/80 px-1.5 py-0.5 rounded border border-[#d4af37]/50">SUPABASE_CONFIG.anonKey</code> di bagian <code class="font-mono">&lt;script&gt;</code>.'
-        );
-        return;
-      }
-
       try {
-        sbClient = window.supabase.createClient(SUPABASE_CONFIG.url.trim(), SUPABASE_CONFIG.anonKey.trim());
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         const { data, error } = await sbClient.from('attendance_settings').select('*').eq('id', 1).single();
         if (error) throw error;
 
-        if (data) settings = { ...settings, ...data };
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#143d36] text-[#fff8e1] border border-[#d4af37]';
-        dot.className = 'w-2 h-2 rounded-full bg-[#f5d462]';
-        text.textContent = 'Terhubung';
-        setBannerState(false);
+        if (data) {
+          settings = {
+            ...settings,
+            ...data,
+            admin_pin: data.admin_pin ? String(data.admin_pin) : '123456',
+          };
+        }
 
         await loadEmployees();
         updateClockAndSchedule();
         renderGPSStatus();
       } catch (err) {
-        sbClient = null;
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-300';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        text.textContent = 'DB Belum Siap';
-        setBannerState(
-          true,
-          'Koneksi atau Tabel Database Belum Siap',
-          `Pastikan <code class="font-mono">SUPABASE_CONFIG</code> sudah benar dan skema SQL (<code class="font-mono">attendance_settings</code>, <code class="font-mono">employees</code>, <code class="font-mono">attendance_logs</code>) telah dijalankan. Detail: ${err.message}`
-        );
+        showToast(getFriendlyError('Tidak dapat memuat pengaturan jadwal dan lokasi saat ini.'), 'error');
       }
     }
 
     async function loadEmployees() {
       if (!sbClient) return;
-      let { data, error } = await sbClient.from('employees').select('*').order('full_name', { ascending: true });
-      if (error) {
-        showToast('Gagal memuat data karyawan: ' + error.message, 'error');
-        return;
+      try {
+        const { data, error } = await sbClient.from('employees').select('*').order('full_name', { ascending: true });
+        if (error) throw error;
+        employeesList = data || [];
+        if (employeesList.length > 0) {
+          hasContactColumns = ('email' in employeesList[0]) || ('phone' in employeesList[0]);
+        }
+        if (isAdminUnlocked) renderAdminEmployees();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal memuat daftar karyawan.'), 'error');
       }
-      employeesList = data || [];
-      if (employeesList.length > 0) {
-        hasContactColumns = ('email' in employeesList[0]) || ('phone' in employeesList[0]);
-      }
-      if (isAdminUnlocked) renderAdminEmployees();
     }
 
     // ==================== CLOCK & SCHEDULE ====================
@@ -726,7 +720,7 @@
       const badge = document.getElementById('schedule-badge');
       badge.textContent = isWorkDay ? 'Hari Kerja' : 'Hari Libur';
       badge.className = isWorkDay
-        ? 'px-2.5 py-0.5 rounded-full bg-[#f5d462]/20 text-[#f7e29c] border border-[#f5d462]/50 text-xs font-semibold'
+        ? 'px-2.5 py-0.5 rounded-full bg-[#e5c158]/25 text-[#ffe699] border border-[#e5c158]/60 text-xs font-semibold'
         : 'px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-300/40 text-xs font-semibold';
 
       document.getElementById('schedule-info-text').textContent =
@@ -746,7 +740,7 @@
 
     function getGPSLocation() {
       if (!navigator.geolocation) {
-        currentGPS.error = 'Browser tidak mendukung GPS.';
+        currentGPS.error = 'Perangkat tidak mendukung layanan GPS.';
         renderGPSStatus();
         return;
       }
@@ -762,7 +756,7 @@
           renderGPSStatus();
         },
         () => {
-          currentGPS.error = 'Izin GPS ditolak / tidak aktif.';
+          currentGPS.error = 'Izin GPS belum diaktifkan atau tidak tersedia.';
           renderGPSStatus();
         },
         { enableHighAccuracy: true, timeout: 10000 }
@@ -781,16 +775,16 @@
 
       if (isSimulated) {
         statusText.textContent = 'Di Dalam Area Ponpes (Simulasi)';
-        statusText.className = 'text-sm font-semibold text-[#143d36] truncate';
+        statusText.className = 'text-sm font-bold text-[#0f3d34] truncate';
         distText.textContent = `Jarak: 0 m (Radius maks: ${settings.radius_meters} m)`;
-        dot.className = 'w-3 h-3 rounded-full bg-[#1e6b4b] shrink-0';
+        dot.className = 'w-3 h-3 rounded-full bg-[#166534] shrink-0';
         updateAttendanceButtons();
         return;
       }
 
       if (currentGPS.error || currentGPS.distance === null) {
         statusText.textContent = 'Lokasi Belum Terdeteksi';
-        statusText.className = 'text-sm font-semibold text-rose-700 truncate';
+        statusText.className = 'text-sm font-bold text-rose-700 truncate';
         distText.textContent = currentGPS.error || 'Aktifkan GPS atau Mode Simulasi';
         dot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
         updateAttendanceButtons();
@@ -799,8 +793,8 @@
 
       const inArea = currentGPS.distance <= settings.radius_meters;
       statusText.textContent = inArea ? 'Di Dalam Area Ponpes' : 'Di Luar Area Ponpes';
-      statusText.className = `text-sm font-semibold truncate ${inArea ? 'text-[#143d36]' : 'text-rose-700'}`;
-      dot.className = `w-3 h-3 rounded-full shrink-0 ${inArea ? 'bg-[#1e6b4b]' : 'bg-rose-500'}`;
+      statusText.className = `text-sm font-bold truncate ${inArea ? 'text-[#0f3d34]' : 'text-rose-700'}`;
+      dot.className = `w-3 h-3 rounded-full shrink-0 ${inArea ? 'bg-[#166534]' : 'bg-rose-500'}`;
       distText.textContent = `Jarak: ${currentGPS.distance} m (Radius maks: ${settings.radius_meters} m)`;
       updateAttendanceButtons();
     }
@@ -808,7 +802,7 @@
     // ==================== LOGIN KARYAWAN (EMAIL / NO. HP + PIN) ====================
     async function loginEmployee(e) {
       if (e) e.preventDefault();
-      if (!sbClient) return showToast('Konfigurasi Supabase belum aktif di kode HTML.', 'error');
+      if (!sbClient) return showToast(getFriendlyError('Layanan absensi sedang tidak tersedia.'), 'error');
       if (employeesList.length === 0) await loadEmployees();
 
       const rawId = document.getElementById('employee-identifier-input').value.trim();
@@ -826,7 +820,7 @@
       });
 
       if (!emp) {
-        return showToast('Email/No. HP atau PIN tidak cocok / akun tidak aktif.', 'error');
+        return showToast('Email/No. HP atau PIN tidak sesuai, atau akun belum aktif.', 'error');
       }
 
       loggedInEmployee = emp;
@@ -856,37 +850,41 @@
       renderTodayTasks();
       updateAttendanceButtons();
       document.getElementById('employee-history-body').innerHTML =
-        '<tr><td colspan="5" class="py-8 text-center text-[#8a7646] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td></tr>';
+        '<tr><td colspan="5" class="py-8 text-center text-[#8a6815] text-xs">Silakan login menggunakan Email atau No. HP dan PIN untuk melihat riwayat.</td></tr>';
     }
 
     // ==================== ABSENSI & PEKERJAAN HARIAN ====================
     async function fetchEmployeeLogs() {
       if (!sbClient || !loggedInEmployee) return;
-      const { data, error } = await sbClient
-        .from('attendance_logs')
-        .select('*')
-        .eq('employee_id', loggedInEmployee.id)
-        .order('attendance_date', { ascending: false })
-        .limit(30);
+      try {
+        const { data, error } = await sbClient
+          .from('attendance_logs')
+          .select('*')
+          .eq('employee_id', loggedInEmployee.id)
+          .order('attendance_date', { ascending: false })
+          .limit(30);
 
-      if (error) return showToast('Gagal memuat riwayat absensi: ' + error.message, 'error');
+        if (error) throw error;
 
-      const todayStr = getJakartaDateStr();
-      todayLog = (data || []).find((r) => r.attendance_date === todayStr) || null;
+        const todayStr = getJakartaDateStr();
+        todayLog = (data || []).find((r) => r.attendance_date === todayStr) || null;
 
-      if (todayLog) {
-        todayTasks = Array.isArray(todayLog.tasks_completed) ? todayLog.tasks_completed : [];
-        document.getElementById('work-summary-input').value = todayLog.work_summary || '';
-        document.getElementById('work-notes-input').value = todayLog.notes || '';
-      } else {
-        todayTasks = [];
-        document.getElementById('work-summary-input').value = '';
-        document.getElementById('work-notes-input').value = '';
+        if (todayLog) {
+          todayTasks = Array.isArray(todayLog.tasks_completed) ? todayLog.tasks_completed : [];
+          document.getElementById('work-summary-input').value = todayLog.work_summary || '';
+          document.getElementById('work-notes-input').value = todayLog.notes || '';
+        } else {
+          todayTasks = [];
+          document.getElementById('work-summary-input').value = '';
+          document.getElementById('work-notes-input').value = '';
+        }
+
+        renderTodayTasks();
+        renderEmployeeHistory(data || []);
+        updateAttendanceButtons();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal memuat riwayat absensi Anda.'), 'error');
       }
-
-      renderTodayTasks();
-      renderEmployeeHistory(data || []);
-      updateAttendanceButtons();
     }
 
     function updateAttendanceButtons() {
@@ -900,7 +898,7 @@
         btnPulang.disabled = true;
         btnSaveWork.disabled = true;
         badge.textContent = 'Belum Login';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5efe0] text-[#6e5820] border border-[#d4af37]/50';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#fbf3dc] text-[#8a6815] border border-[#d8b44c]';
         return;
       }
 
@@ -913,14 +911,14 @@
 
       if (!todayLog) {
         badge.textContent = 'Belum Absen';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5efe0] text-[#6e5820] border border-[#d4af37]/50';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#fbf3dc] text-[#8a6815] border border-[#d8b44c]';
       } else if (!todayLog.check_out_at) {
         const t = new Date(todayLog.check_in_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' });
         badge.textContent = `Masuk: ${t}`;
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#143d36] text-[#fff8e1]';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#0f3d34] text-[#fff8e1]';
       } else {
         badge.textContent = 'Selesai';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#b88917] text-white';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#c59b27] text-white';
       }
     }
 
@@ -942,11 +940,14 @@
         check_in_status: status,
       };
 
-      const { error } = await sbClient.from('attendance_logs').insert([payload]);
-      if (error) return showToast('Gagal absen masuk: ' + error.message, 'error');
-
-      showToast(`Absen masuk tercatat (${status === 'tepat_waktu' ? 'Tepat Waktu' : 'Terlambat'}).`, 'success');
-      await fetchEmployeeLogs();
+      try {
+        const { error } = await sbClient.from('attendance_logs').insert([payload]);
+        if (error) throw error;
+        showToast(`Absen masuk tercatat (${status === 'tepat_waktu' ? 'Tepat Waktu' : 'Terlambat'}).`, 'success');
+        await fetchEmployeeLogs();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal mencatat absen masuk. Silakan coba lagi.'), 'error');
+      }
     }
 
     async function handleAbsenPulang() {
@@ -971,11 +972,14 @@
         notes: document.getElementById('work-notes-input').value.trim(),
       };
 
-      const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
-      if (error) return showToast('Gagal absen pulang: ' + error.message, 'error');
-
-      showToast('Absen pulang & laporan pekerjaan tersimpan.', 'success');
-      await fetchEmployeeLogs();
+      try {
+        const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
+        if (error) throw error;
+        showToast('Absen pulang & laporan pekerjaan tersimpan.', 'success');
+        await fetchEmployeeLogs();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal mencatat absen pulang. Silakan coba lagi.'), 'error');
+      }
     }
 
     function addTaskToday(e) {
@@ -1003,25 +1007,29 @@
         work_summary: document.getElementById('work-summary-input').value.trim(),
         notes: document.getElementById('work-notes-input').value.trim(),
       };
-      const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
-      if (error) return showToast('Gagal menyimpan pekerjaan: ' + error.message, 'error');
-      if (!silent) showToast('Laporan pekerjaan tersimpan.', 'success');
-      await fetchEmployeeLogs();
+      try {
+        const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
+        if (error) throw error;
+        if (!silent) showToast('Laporan pekerjaan tersimpan.', 'success');
+        await fetchEmployeeLogs();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal menyimpan laporan pekerjaan.'), 'error');
+      }
     }
 
     function renderTodayTasks() {
       const list = document.getElementById('today-task-list');
       list.innerHTML = '';
       if (todayTasks.length === 0) {
-        list.innerHTML = '<li class="text-xs text-[#8a7646] italic py-2">Belum ada item pekerjaan ditambahkan.</li>';
+        list.innerHTML = '<li class="text-xs text-[#8a6815] italic py-2">Belum ada item pekerjaan ditambahkan.</li>';
         return;
       }
       todayTasks.forEach((t, idx) => {
         const li = document.createElement('li');
-        li.className = 'flex items-center justify-between gap-2 bg-white border border-[#e2cb8b] rounded-xl px-3 py-1.5 text-xs';
+        li.className = 'flex items-center justify-between gap-2 bg-white border border-[#dec068] rounded-xl px-3 py-1.5 text-xs';
         li.innerHTML = `
-          <span class="text-[#143d36] font-medium">✓ ${t.judul}</span>
-          <button onclick="removeTaskToday(${idx})" class="text-[#8a7646] hover:text-rose-700 font-bold">✕</button>
+          <span class="text-[#0f3d34] font-semibold">✓ ${t.judul}</span>
+          <button onclick="removeTaskToday(${idx})" class="text-[#9c7615] hover:text-rose-700 font-bold">✕</button>
         `;
         list.appendChild(li);
       });
@@ -1031,23 +1039,24 @@
       const tbody = document.getElementById('employee-history-body');
       tbody.innerHTML = '';
       if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#8a7646] text-xs">Belum ada riwayat absensi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#8a6815] text-xs">Belum ada riwayat absensi.</td></tr>';
         return;
       }
       logs.forEach((item) => {
         const inTime = item.check_in_at ? new Date(item.check_in_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '-';
         const outTime = item.check_out_at ? new Date(item.check_out_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '-';
         const badge = item.check_in_status === 'tepat_waktu'
-          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#143d36]/15 text-[#143d36]">Tepat Waktu</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#d4af37]/25 text-[#8a6510]">Terlambat</span>';
+          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#0f3d34]/15 text-[#0f3d34] border border-[#0f3d34]/25">Tepat Waktu</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#e5c158]/30 text-[#8a6510] border border-[#c59b27]/40">Terlambat</span>';
         const tasks = Array.isArray(item.tasks_completed) ? item.tasks_completed.map((t) => t.judul).join(', ') : '';
         const workText = [item.work_summary, tasks].filter(Boolean).join(' • ') || '-';
 
         const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#fdf7e5] transition';
         tr.innerHTML = `
-          <td class="py-3 px-3 font-medium text-[#143d36] whitespace-nowrap">${item.attendance_date}</td>
-          <td class="py-3 px-3 text-[#4c4228]">${inTime}</td>
-          <td class="py-3 px-3 text-[#4c4228]">${outTime}</td>
+          <td class="py-3 px-3 font-semibold text-[#0f3d34] whitespace-nowrap">${item.attendance_date}</td>
+          <td class="py-3 px-3 text-[#0f3d34]">${inTime}</td>
+          <td class="py-3 px-3 text-[#0f3d34]">${outTime}</td>
           <td class="py-3 px-3">${badge}</td>
           <td class="py-3 px-3 text-[#4c4228] text-xs max-w-xs">${workText}</td>
         `;
@@ -1074,7 +1083,8 @@
     function verifyAdminPin(e) {
       e.preventDefault();
       const pin = document.getElementById('input-admin-pin').value.trim();
-      if (pin === String(settings.admin_pin)) {
+      const expectedPin = String(settings.admin_pin || '123456');
+      if (pin === expectedPin) {
         isAdminUnlocked = true;
         closeAdminPinModal();
         switchRole('admin');
@@ -1092,13 +1102,13 @@
       if (role === 'karyawan') {
         vK.classList.remove('hidden');
         vA.classList.add('hidden');
-        tK.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#143d36] text-[#fff8e1] shadow-sm';
-        tA.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#143d36] hover:bg-[#eadcb8]/60';
+        tK.className = 'btn-emerald px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition';
+        tA.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#0f3d34] hover:bg-[#ebd7a4]';
       } else {
         vK.classList.add('hidden');
         vA.classList.remove('hidden');
-        tA.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#143d36] text-[#fff8e1] shadow-sm';
-        tK.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#143d36] hover:bg-[#eadcb8]/60';
+        tA.className = 'btn-emerald px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition';
+        tK.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-[#0f3d34] hover:bg-[#ebd7a4]';
         renderAdminView();
       }
     }
@@ -1119,9 +1129,9 @@
       DAYS_ISO.forEach((d) => {
         const checked = (settings.work_days || []).includes(d.id) ? 'checked' : '';
         daysContainer.innerHTML += `
-          <label class="flex items-center gap-2 p-1.5 rounded-lg border border-[#e2cb8b] bg-white cursor-pointer">
-            <input type="checkbox" value="${d.id}" ${checked} class="admin-day-cb w-3.5 h-3.5 text-[#143d36] rounded" />
-            <span class="text-[#143d36] font-medium">${d.name}</span>
+          <label class="flex items-center gap-2 p-1.5 rounded-lg border border-[#dec068] bg-white cursor-pointer hover:bg-[#fdf7e5]">
+            <input type="checkbox" value="${d.id}" ${checked} class="admin-day-cb w-3.5 h-3.5 text-[#0f3d34] rounded" />
+            <span class="text-[#0f3d34] font-semibold">${d.name}</span>
           </label>
         `;
       });
@@ -1131,7 +1141,7 @@
     }
 
     function useMyCurrentLocation() {
-      if (!navigator.geolocation) return showToast('Browser tidak mendukung GPS.', 'error');
+      if (!navigator.geolocation) return showToast('Perangkat tidak mendukung GPS.', 'error');
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           document.getElementById('admin-lat').value = pos.coords.latitude.toFixed(6);
@@ -1145,7 +1155,7 @@
 
     async function saveOfficeSettings(e) {
       e.preventDefault();
-      if (!sbClient) return showToast('Supabase belum terhubung.', 'error');
+      if (!sbClient) return showToast(getFriendlyError('Layanan sedang tidak tersedia.'), 'error');
       const payload = {
         office_name: document.getElementById('admin-office-name').value.trim(),
         latitude: parseFloat(document.getElementById('admin-lat').value),
@@ -1153,16 +1163,21 @@
         radius_meters: parseInt(document.getElementById('admin-radius').value, 10),
         admin_pin: document.getElementById('admin-pin-setting').value.trim(),
       };
-      const { data, error } = await sbClient.from('attendance_settings').update(payload).eq('id', 1).select().single();
-      if (error) return showToast('Gagal menyimpan: ' + error.message, 'error');
-      settings = { ...settings, ...data };
-      updateClockAndSchedule();
-      showToast('Lokasi Ponpes & PIN Admin disimpan.', 'success');
+      try {
+        const { data, error } = await sbClient.from('attendance_settings').update(payload).eq('id', 1).select().single();
+        if (error) throw error;
+        settings = { ...settings, ...data };
+        updateClockAndSchedule();
+        renderGPSStatus();
+        showToast('Lokasi Ponpes & PIN Admin disimpan.', 'success');
+      } catch (err) {
+        showToast(getFriendlyError('Gagal menyimpan pengaturan lokasi.'), 'error');
+      }
     }
 
     async function saveScheduleSettings(e) {
       e.preventDefault();
-      if (!sbClient) return showToast('Supabase belum terhubung.', 'error');
+      if (!sbClient) return showToast(getFriendlyError('Layanan sedang tidak tersedia.'), 'error');
       const workDays = Array.from(document.querySelectorAll('.admin-day-cb:checked')).map((cb) => Number(cb.value));
       const payload = {
         work_days: workDays,
@@ -1171,32 +1186,38 @@
         check_out_start: document.getElementById('admin-out-start').value + ':00',
         check_out_end: document.getElementById('admin-out-end').value + ':00',
       };
-      const { data, error } = await sbClient.from('attendance_settings').update(payload).eq('id', 1).select().single();
-      if (error) return showToast('Gagal menyimpan jadwal: ' + error.message, 'error');
-      settings = { ...settings, ...data };
-      updateClockAndSchedule();
-      showToast('Jadwal kerja berhasil disimpan.', 'success');
+      try {
+        const { data, error } = await sbClient.from('attendance_settings').update(payload).eq('id', 1).select().single();
+        if (error) throw error;
+        settings = { ...settings, ...data };
+        updateClockAndSchedule();
+        updateAttendanceButtons();
+        showToast('Jadwal kerja berhasil disimpan.', 'success');
+      } catch (err) {
+        showToast(getFriendlyError('Gagal menyimpan jadwal kerja.'), 'error');
+      }
     }
 
     function renderAdminEmployees() {
       const list = document.getElementById('admin-employee-list');
       list.innerHTML = '';
-      document.getElementById('stat-total-emp').textContent = employeesList.filter((e) => e.is_active).length;
 
       employeesList.forEach((emp) => {
         const contactLine = [emp.email || '', emp.phone || ''].filter(Boolean).join(' • ') || 'Tanpa email/HP';
+        const divText = emp.division ? ` • ${emp.division}` : '';
         const li = document.createElement('li');
-        li.className = `flex items-center justify-between border rounded-xl px-3 py-2 text-xs ${emp.is_active ? 'bg-white border-[#e2cb8b]' : 'bg-rose-50/70 border-rose-200 opacity-75'}`;
+        li.className = `flex items-center justify-between border rounded-xl px-3 py-2 text-xs ${emp.is_active ? 'bg-white border-[#dec068]' : 'bg-rose-50/70 border-rose-200 opacity-75'}`;
         li.innerHTML = `
           <div class="min-w-0 pr-2">
-            <p class="font-semibold text-[#143d36] truncate">${emp.full_name} <span class="text-[#8a7646] font-normal">(${emp.employee_code})</span></p>
-            <p class="text-[#6e5820] truncate">${contactLine} • PIN: ${emp.pin_code}</p>
+            <p class="font-bold text-[#0f3d34] truncate">${emp.full_name} <span class="text-[#8a6815] font-normal">(${emp.employee_code}${divText})</span></p>
+            <p class="text-[#7c5e14] truncate">${contactLine} • PIN: ${emp.pin_code}</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="openEditEmpModal('${emp.id}')" class="px-2 py-1 rounded-lg bg-[#f5efe0] border border-[#d4af37]/60 text-[#143d36] hover:bg-[#eadcb8] font-semibold">Edit</button>
-            <button onclick="toggleEmpActive('${emp.id}', ${emp.is_active})" class="px-2 py-1 rounded-lg bg-[#f5efe0] border border-[#d4af37]/60 ${emp.is_active ? 'text-rose-700' : 'text-[#1e6b4b]'} font-semibold">
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openEditEmpModal('${emp.id}')" class="px-2 py-1 rounded-lg bg-[#fbf3dc] border border-[#d4af37] text-[#0f3d34] hover:bg-[#f3e3b3] font-semibold">Edit</button>
+            <button onclick="toggleEmpActive('${emp.id}', ${emp.is_active})" class="px-2 py-1 rounded-lg bg-[#fbf3dc] border border-[#d4af37] ${emp.is_active ? 'text-rose-700' : 'text-[#166534]'} font-semibold">
               ${emp.is_active ? 'Nonaktif' : 'Aktif'}
             </button>
+            <button onclick="deleteEmployee('${emp.id}')" class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 font-semibold">Hapus</button>
           </div>
         `;
         list.appendChild(li);
@@ -1205,7 +1226,7 @@
 
     async function addEmployee(e) {
       e.preventDefault();
-      if (!sbClient) return showToast('Supabase belum terhubung.', 'error');
+      if (!sbClient) return showToast(getFriendlyError('Layanan sedang tidak tersedia.'), 'error');
 
       const emailVal = normalizeEmail(document.getElementById('new-emp-email').value);
       const phoneVal = normalizePhone(document.getElementById('new-emp-phone').value);
@@ -1222,22 +1243,26 @@
         ? { ...basePayload, email: emailVal || null, phone: phoneVal || null }
         : basePayload;
 
-      let { error } = await sbClient.from('employees').insert([fullPayload]);
-      if (error && hasContactColumns && error.message.toLowerCase().includes('column')) {
-        hasContactColumns = false;
-        ({ error } = await sbClient.from('employees').insert([basePayload]));
+      try {
+        let { error } = await sbClient.from('employees').insert([fullPayload]);
+        if (error && hasContactColumns && error.message.toLowerCase().includes('column')) {
+          hasContactColumns = false;
+          ({ error } = await sbClient.from('employees').insert([basePayload]));
+        }
+        if (error) throw error;
+
+        document.getElementById('new-emp-code').value = '';
+        document.getElementById('new-emp-pin').value = '';
+        document.getElementById('new-emp-name').value = '';
+        document.getElementById('new-emp-email').value = '';
+        document.getElementById('new-emp-phone').value = '';
+        document.getElementById('new-emp-div').value = '';
+
+        await loadEmployees();
+        showToast('Karyawan berhasil ditambahkan.', 'success');
+      } catch (err) {
+        showToast(getFriendlyError('Gagal menambah data karyawan. Periksa keunikan kode.'), 'error');
       }
-      if (error) return showToast('Gagal menambah karyawan: ' + error.message, 'error');
-
-      document.getElementById('new-emp-code').value = '';
-      document.getElementById('new-emp-pin').value = '';
-      document.getElementById('new-emp-name').value = '';
-      document.getElementById('new-emp-email').value = '';
-      document.getElementById('new-emp-phone').value = '';
-      document.getElementById('new-emp-div').value = '';
-
-      await loadEmployees();
-      showToast('Karyawan berhasil ditambahkan.', 'success');
     }
 
     function openEditEmpModal(id) {
@@ -1276,49 +1301,76 @@
         ? { ...basePayload, email: emailVal || null, phone: phoneVal || null }
         : basePayload;
 
-      let { error } = await sbClient.from('employees').update(payload).eq('id', id);
-      if (error && hasContactColumns && error.message.toLowerCase().includes('column')) {
-        hasContactColumns = false;
-        ({ error } = await sbClient.from('employees').update(basePayload).eq('id', id));
-      }
-      if (error) return showToast('Gagal update karyawan: ' + error.message, 'error');
+      try {
+        let { error } = await sbClient.from('employees').update(payload).eq('id', id);
+        if (error && hasContactColumns && error.message.toLowerCase().includes('column')) {
+          hasContactColumns = false;
+          ({ error } = await sbClient.from('employees').update(basePayload).eq('id', id));
+        }
+        if (error) throw error;
 
-      closeEditEmpModal();
-      await loadEmployees();
-      showToast('Data karyawan diperbarui.', 'success');
+        closeEditEmpModal();
+        await loadEmployees();
+        showToast('Data karyawan diperbarui.', 'success');
+      } catch (err) {
+        showToast(getFriendlyError('Gagal memperbarui data karyawan.'), 'error');
+      }
     }
 
     async function toggleEmpActive(id, currentStatus) {
       if (!sbClient) return;
-      const { error } = await sbClient.from('employees').update({ is_active: !currentStatus }).eq('id', id);
-      if (error) return showToast('Gagal mengubah status.', 'error');
-      await loadEmployees();
-      showToast('Status karyawan diperbarui.', 'info');
+      try {
+        const { error } = await sbClient.from('employees').update({ is_active: !currentStatus }).eq('id', id);
+        if (error) throw error;
+        await loadEmployees();
+        showToast('Status karyawan diperbarui.', 'info');
+      } catch (err) {
+        showToast(getFriendlyError('Gagal mengubah status karyawan.'), 'error');
+      }
+    }
+
+    async function deleteEmployee(id) {
+      if (!sbClient) return;
+      try {
+        const { error } = await sbClient.from('employees').delete().eq('id', id);
+        if (error) throw error;
+        await loadEmployees();
+        showToast('Data karyawan dihapus.', 'info');
+      } catch (err) {
+        showToast('Karyawan yang sudah memiliki riwayat absensi sebaiknya dinonaktifkan.', 'error');
+      }
     }
 
     async function fetchAdminRecap() {
       if (!sbClient) return;
       const filterDate = document.getElementById('filter-date').value;
-      let query = sbClient
-        .from('attendance_logs')
-        .select('*, employees(*)')
-        .order('attendance_date', { ascending: false })
-        .order('check_in_at', { ascending: false })
-        .limit(250);
+      try {
+        let query = sbClient
+          .from('attendance_logs')
+          .select('*, employees(*)')
+          .order('attendance_date', { ascending: false })
+          .order('check_in_at', { ascending: false })
+          .limit(250);
 
-      if (filterDate) query = query.eq('attendance_date', filterDate);
+        if (filterDate) query = query.eq('attendance_date', filterDate);
 
-      const { data, error } = await query;
-      if (error) return showToast('Gagal memuat rekap: ' + error.message, 'error');
-      adminRecapData = data || [];
+        const { data, error } = await query;
+        if (error) throw error;
+        adminRecapData = data || [];
 
-      const todayStr = getJakartaDateStr();
-      const todayRows = adminRecapData.filter((r) => r.attendance_date === todayStr);
-      document.getElementById('stat-present-today').textContent = todayRows.length;
-      document.getElementById('stat-ontime-today').textContent = todayRows.filter((r) => r.check_in_status === 'tepat_waktu').length;
-      document.getElementById('stat-late-today').textContent = todayRows.filter((r) => r.check_in_status === 'terlambat').length;
+        const metricRows = filterDate
+          ? adminRecapData
+          : adminRecapData.filter((r) => r.attendance_date === getJakartaDateStr());
 
-      renderAdminRecapTable();
+        document.getElementById('stat-present-today').textContent = metricRows.length;
+        document.getElementById('stat-ontime-today').textContent = metricRows.filter((r) => r.check_in_status === 'tepat_waktu').length;
+        document.getElementById('stat-late-today').textContent = metricRows.filter((r) => r.check_in_status === 'terlambat').length;
+        document.getElementById('stat-pending-checkout').textContent = metricRows.filter((r) => r.check_in_at && !r.check_out_at).length;
+
+        renderAdminRecapTable();
+      } catch (err) {
+        showToast(getFriendlyError('Gagal memuat rekap absensi.'), 'error');
+      }
     }
 
     function renderAdminRecapTable() {
@@ -1329,12 +1381,12 @@
       const filtered = adminRecapData.filter((item) => {
         if (!keyword) return true;
         const emp = item.employees || {};
-        const hay = `${emp.full_name || ''} ${emp.email || ''} ${emp.phone || ''} ${emp.employee_code || ''}`.toLowerCase();
+        const hay = `${emp.full_name || ''} ${emp.division || ''} ${emp.employee_code || ''}`.toLowerCase();
         return hay.includes(keyword);
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-[#8a7646] text-xs">Tidak ada data absensi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-[#8a6815] text-xs">Tidak ada data absensi.</td></tr>';
         return;
       }
 
@@ -1343,21 +1395,23 @@
         const inTime = item.check_in_at ? new Date(item.check_in_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '-';
         const outTime = item.check_out_at ? new Date(item.check_out_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '-';
         const badge = item.check_in_status === 'tepat_waktu'
-          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#143d36]/15 text-[#143d36]">Tepat Waktu</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#d4af37]/25 text-[#8a6510]">Terlambat</span>';
+          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#0f3d34]/15 text-[#0f3d34] border border-[#0f3d34]/25">Tepat Waktu</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#e5c158]/30 text-[#8a6510] border border-[#c59b27]/40">Terlambat</span>';
         const tasks = Array.isArray(item.tasks_completed) ? item.tasks_completed.map((t) => t.judul).join(', ') : '';
         const workText = [item.work_summary, tasks, item.notes ? `Catatan: ${item.notes}` : ''].filter(Boolean).join(' • ') || '-';
         const contactHtml = [emp.email || '', emp.phone || ''].filter(Boolean).join('<br/>') || '-';
+        const divLabel = emp.division ? ` • ${emp.division}` : '';
 
         const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#fdf7e5] transition';
         tr.innerHTML = `
-          <td class="py-3 px-3 font-semibold text-[#143d36] whitespace-nowrap">${emp.full_name || '-'}<div class="text-[11px] font-normal text-[#8a7646]">${emp.employee_code || ''}</div></td>
-          <td class="py-3 px-3 text-[#6e5820] text-xs whitespace-nowrap">${contactHtml}</td>
-          <td class="py-3 px-3 text-[#4c4228] whitespace-nowrap">${item.attendance_date}</td>
-          <td class="py-3 px-3 text-[#4c4228]">${inTime}</td>
-          <td class="py-3 px-3 text-[#4c4228]">${outTime}</td>
+          <td class="py-3 px-3 font-bold text-[#0f3d34] whitespace-nowrap">${emp.full_name || '-'}<div class="text-[11px] font-normal text-[#8a6815]">${emp.employee_code || ''}${divLabel}</div></td>
+          <td class="py-3 px-3 text-[#7c5e14] text-xs whitespace-nowrap">${contactHtml}</td>
+          <td class="py-3 px-3 text-[#0f3d34] whitespace-nowrap">${item.attendance_date}</td>
+          <td class="py-3 px-3 text-[#0f3d34]">${inTime}</td>
+          <td class="py-3 px-3 text-[#0f3d34]">${outTime}</td>
           <td class="py-3 px-3">${badge}</td>
-          <td class="py-3 px-3 text-[#6e5820] text-xs">${item.check_in_distance_m ?? '-'} m</td>
+          <td class="py-3 px-3 text-[#7c5e14] text-xs">${item.check_in_distance_m ?? '-'} m</td>
           <td class="py-3 px-3 text-[#4c4228] text-xs max-w-xs">${workText}</td>
         `;
         tbody.appendChild(tr);
@@ -1372,7 +1426,7 @@
 
     function exportCSV() {
       if (adminRecapData.length === 0) return showToast('Tidak ada data untuk diekspor.', 'error');
-      const headers = ['Nama', 'Kode', 'Email', 'No. HP', 'Tanggal', 'Masuk', 'Pulang', 'Status', 'Jarak (m)', 'Ringkasan', 'Tugas', 'Catatan'];
+      const headers = ['Nama', 'Kode', 'Divisi', 'Email', 'No. HP', 'Tanggal', 'Masuk', 'Pulang', 'Status', 'Jarak (m)', 'Ringkasan', 'Tugas', 'Catatan'];
       const rows = adminRecapData.map((r) => {
         const emp = r.employees || {};
         const inT = r.check_in_at ? new Date(r.check_in_at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' }) : '-';
@@ -1381,6 +1435,7 @@
         return [
           `"${emp.full_name || ''}"`,
           `"${emp.employee_code || ''}"`,
+          `"${emp.division || ''}"`,
           `"${emp.email || ''}"`,
           `"${emp.phone || ''}"`,
           r.attendance_date,
