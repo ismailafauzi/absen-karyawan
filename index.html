@@ -247,7 +247,7 @@
 
   <!-- Top Header -->
   <header class="al-header sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div id="header-logo-slot" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full p-0.5 bg-gradient-to-br from-[#e5c158] via-[#c59b27] to-[#8f6a10] shadow-sm"></div>
         <div class="min-w-0">
@@ -272,7 +272,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col justify-center">
 
     <!-- ==================== MODE KARYAWAN ==================== -->
     <section id="view-karyawan" class="space-y-6">
@@ -370,8 +370,8 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Pekerjaan yang Dikerjakan + Riwayat Absensi -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Bottom Row: Pekerjaan yang Dikerjakan + Riwayat Absensi (Tampil setelah login) -->
+      <div id="emp-post-login-section" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Pekerjaan yang Dikerjakan -->
         <div class="lg:col-span-5 al-card rounded-2xl p-6 space-y-4">
@@ -852,6 +852,7 @@
       document.getElementById('emp-login-box').classList.add('hidden');
       document.getElementById('emp-active-box').classList.remove('hidden');
       document.getElementById('emp-active-box').classList.add('flex');
+      document.getElementById('emp-post-login-section').classList.remove('hidden');
 
       document.getElementById('active-emp-name').textContent = emp.full_name;
       document.getElementById('active-emp-meta').textContent = `${emp.employee_code} • ${emp.division || 'Bagian Umum'}`;
@@ -869,6 +870,7 @@
       document.getElementById('emp-login-box').classList.remove('hidden');
       document.getElementById('emp-active-box').classList.add('hidden');
       document.getElementById('emp-active-box').classList.remove('flex');
+      document.getElementById('emp-post-login-section').classList.add('hidden');
       document.getElementById('work-summary-input').value = '';
       document.getElementById('work-notes-input').value = '';
       renderTodayTasks();
@@ -1130,39 +1132,6 @@
         parts.push(`<img src="${outPhoto}" alt="Pulang" title="Lihat Foto Pulang" onclick="openPhotoViewer('${outPhoto}', '${labelPrefix} - Foto Pulang')" class="w-8 h-8 rounded-lg object-cover border border-[#0f3d34] cursor-pointer hover:scale-110 transition" />`);
       }
       return parts.length > 0 ? `<div class="flex items-center gap-1.5">${parts.join('')}</div>` : '<span class="text-xs text-[#8a6815]">-</span>';
-    }
-    }
-
-    async function handleAbsenPulang() {
-      if (!sbClient || !loggedInEmployee || !todayLog) return;
-      const nowTime = getJakartaTimeStr();
-      if (nowTime < settings.check_out_start || nowTime > settings.check_out_end) {
-        return showToast(`Absen pulang hanya tersedia pukul ${settings.check_out_start.slice(0,5)} - ${settings.check_out_end.slice(0,5)} WIB.`, 'error');
-      }
-
-      const summary = document.getElementById('work-summary-input').value.trim();
-      if (!summary && todayTasks.length === 0) {
-        return showToast('Isi ringkasan pekerjaan atau item tugas hari ini sebelum absen pulang.', 'error');
-      }
-
-      const payload = {
-        check_out_at: new Date().toISOString(),
-        check_out_lat: isSimulated ? settings.latitude : currentGPS.lat,
-        check_out_lng: isSimulated ? settings.longitude : currentGPS.lng,
-        check_out_distance_m: isSimulated ? 0 : currentGPS.distance,
-        tasks_completed: todayTasks,
-        work_summary: summary,
-        notes: document.getElementById('work-notes-input').value.trim(),
-      };
-
-      try {
-        const { error } = await sbClient.from('attendance_logs').update(payload).eq('id', todayLog.id);
-        if (error) throw error;
-        showToast('Absen pulang & laporan pekerjaan tersimpan.', 'success');
-        await fetchEmployeeLogs();
-      } catch (err) {
-        showToast(getFriendlyError('Gagal mencatat absen pulang. Silakan coba lagi.'), 'error');
-      }
     }
 
     function addTaskToday(e) {
